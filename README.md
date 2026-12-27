@@ -4,6 +4,8 @@
 
 ![A giant tortoise and a whale carry small cities toward a sunset with floating gardens](media/horizon.gif)
 
+**[Try the live demo in your browser](https://yagiz-tyl.github.io/agent-caravan/)**, with a sample team and nothing to install.
+
 ## Install
 
 You need [Claude Code](https://code.claude.com/docs) 2.1.139 or newer and [Node.js](https://nodejs.org) 18 or newer. In Claude Code, type:

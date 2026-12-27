@@ -3,7 +3,7 @@ name: test
 on:
   push:
     branches: [main]
-    paths: &covered ['lib/**', 'scripts/**', 'hooks/**', 'skills/**', 'office/index.html', 'test/**', '.claude-plugin/**', '.github/workflows/**']
+    paths: &covered ['server/**', 'hooks/**', 'skills/**', 'world/index.html', 'test/**', '.claude-plugin/**', '.github/workflows/**']
   pull_request:
     paths: *covered
   workflow_dispatch:

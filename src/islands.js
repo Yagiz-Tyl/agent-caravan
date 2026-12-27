@@ -2,9 +2,9 @@
 // The islands the caravan passes: beaches, meadows and cliffs, each standing alone in open water.
 import * as THREE from 'three';
 import { Batch, rnd, clock, detay } from './kit.js';
-import { U as SAAT } from './gun.js';
-import { adaZemin, gn, ss, kar } from './arazi.js';
-import { sabitKur } from './model.js';
+import { U as SAAT } from './daylight.js';
+import { adaZemin, gn, ss, kar } from './land.js';
+import { sabitKur } from './models.js';
 // Each shape: radius, height, how long it is, seed, share of cliff coast, houses, trees, a lighthouse, a jetty
 const SEKIL = [
   { R: 30, h: 10, en: .72, t: 3, u: .45, ev: 3, agac: 26, fener: 0, isk: 1 },

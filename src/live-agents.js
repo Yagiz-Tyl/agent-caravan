@@ -1,10 +1,10 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
 // Live mode: real Claude Code agents take the seats. Same shape as the sample story, so the scene does not care which one runs.
-import { createOffice } from '../lib/state.mjs';
-import { bolum } from '../lib/departments.mjs';
-import { L, ham } from './dil.js';
-import { ODA, DEVLER, YERLER, KABUK } from './uret.js';
-import { S } from './ekranlar.js';
+import { createOffice } from '../server/state.mjs';
+import { bolum } from '../server/departments.mjs';
+import { L, ham } from './language.js';
+import { ODA, DEVLER, YERLER, KABUK } from './new-project.js';
+import { S } from './screens.js';
 const HUCRE = [[-1, 0], [1, 0], [0, -1], [1, -1], [-1, 1], [0, 1], [-2, 0], [1, 1], [-1, -1], [2, -1], [2, 0], [0, -2], [-2, 1], [-2, 2]], KISI = 6;
 const IS = { read: 'dosya okuyor', write: 'dosya yazıyor', run: 'komut çalıştırıyor', search: 'arama yapıyor', web: 'internette araştırıyor', lead: 'ekibini yönetiyor', plan: 'planını güncelliyor', ask: 'sana soru soruyor', think: 'düşünüyor', other: 'araç kullanıyor' };
 const IZIN = { read: 'Dosya okumak istiyor.', write: 'Dosya yazmak istiyor.', run: 'Komut çalıştırmak istiyor.', web: 'İnternete bağlanmak istiyor.', ask: 'Sana bir soru sordu.' };

@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { localDir, secret, sweep } from '../lib/places.mjs';
+import { localDir, secret, sweep } from './places.mjs';
 
-const OFFICE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'office');
+const WORLD = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'world');
 const TYPE = { js: 'text/javascript; charset=utf-8', jpg: 'image/jpeg', webp: 'image/webp' };
 // The only files served besides the page: the scene, its poster and the models
 const ASSET = /^\/((?:model\/)?[a-z0-9-]+)\.(js|jpg|webp)$/;
@@ -67,7 +67,7 @@ export function startServer({ port = 4517, dir = localDir(), idle = IDLE_MS, key
     const { port: p } = server.address();
     const host = req.headers.host;
     const site = req.headers['sec-fetch-site'];
-    // Host check stops DNS rebinding; the site check stops other pages from reading the office.
+    // Host check stops DNS rebinding; the site check stops other pages from reading it.
     const badOrigin = req.headers.origin && ![`http://127.0.0.1:${p}`, `http://localhost:${p}`].includes(req.headers.origin);
     const crossRead = site && site !== 'same-origin' && site !== 'none' && req.headers['sec-fetch-mode'] !== 'navigate';
     if (![`127.0.0.1:${p}`, `localhost:${p}`].includes(host) || badOrigin || crossRead || req.method !== 'GET') {
@@ -88,7 +88,7 @@ export function startServer({ port = 4517, dir = localDir(), idle = IDLE_MS, key
         'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
       });
       // After an update this folder can be gone while the old server still runs
-      fs.readFile(path.join(OFFICE, 'index.html'), (err, body) => res.end(err ? 'Agent Caravan was updated. Open it again from Claude Code: /agent-caravan:caravan' : body));
+      fs.readFile(path.join(WORLD, 'index.html'), (err, body) => res.end(err ? 'Agent Caravan was updated. Open it again from Claude Code: /agent-caravan:caravan' : body));
     } else if (url === '/health') {
       res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ app: 'agent-caravan', version: ver, pid: process.pid, proof: proof(key, (q.get('n') ?? '').slice(0, 64), ver) }));
     } else if (url === '/events') {
@@ -99,7 +99,7 @@ export function startServer({ port = 4517, dir = localDir(), idle = IDLE_MS, key
       req.on('close', () => { clients.delete(res); lastUse = Date.now(); });
     } else {
       const m = ASSET.exec(url);
-      fs.readFile(m ? path.join(OFFICE, `${m[1]}.${m[2]}`) : '', (err, body) => {
+      fs.readFile(m ? path.join(WORLD, `${m[1]}.${m[2]}`) : '', (err, body) => {
         if (err) res.writeHead(404).end();
         else res.writeHead(200, { 'content-type': TYPE[m[2]], 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' }).end(body);
       });

@@ -1,6 +1,6 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
 // How work and decisions move. Four levels: the lead, the general manager, the council (deputy + checker), the owner.
-import { RENK } from './veri.js';
+import { RENK } from './sample-team.js';
 export const kimlik = (p) => p.koltuk ? 'Sen' : p.canli ? p.ad : p.oda === 'karar' ? p.ad : p.mudur ? `Genel müdür ${p.ad}` : p.sef ? `Şef ${p.ad}` : p.ad;
 export class Hikaye {
   constructor(sehirler, divan, ui) {

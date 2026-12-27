@@ -1,5 +1,5 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
-// Events in, office out. Pure, shared by the page and the tests.
+// Events in, a picture of who is doing what out. Pure, shared by the page and the tests.
 export function createOffice() {
   const agents = new Map();
   const hires = [];            // Agent calls whose worker has not walked in yet

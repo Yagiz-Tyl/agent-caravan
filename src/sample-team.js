@@ -1,7 +1,7 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
 // The sample organisation. A live version fills the same shape from real Claude Code events.
-import { S } from './ekranlar.js';
-import { isi } from './canli.js';
+import { S } from './screens.js';
+import { isi } from './live-agents.js';
 export const RENK = { yonetim: '#8c5fa8', arayuz: '#3f86d8', sunucu: '#2f9d84', tasarim: '#dc6492', arastirma: '#5a78c4', test: '#dba33a', yayin: '#dd7244', senaryo: '#5c9460', cekim: '#cf5347', seslendirme: '#7d69c4', kurgu: '#3a80a6', meme: '#e58f34', hesap: '#e5655c', analiz: '#2c9088' };
 // Position on the hexagon rings: [column, row]; x = 7.27 * (column + row / 2), z = 6.3 * row
 export const projeler = [

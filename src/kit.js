@@ -3,8 +3,8 @@
 // Colour alpha carries the surface: 0..1 = roughness, below 0 = glows (-strength), below -10 = glows and blinks.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { U as SAAT } from './gun.js';
-import { KOSE } from './kose.js';
+import { U as SAAT } from './daylight.js';
+import { KOSE } from './corner-shadows.js';
 export const clock = { value: 0 };
 /* Lamp light at night is worked out once per point and stored with the model (attribute isi), so it costs nothing while drawing */
 export const ISI = { bas: 'attribute vec3 isi; varying vec3 vIsi;', son: '#include <project_vertex>\nvIsi = isi;', ps: 'uniform float fener; varying vec3 vIsi;', ekle: '#include <opaque_fragment>', kod: 'outgoingLight += diffuseColor.rgb * vIsi * 4. * fener;\n#include <opaque_fragment>' };

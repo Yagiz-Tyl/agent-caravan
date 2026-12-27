@@ -3,8 +3,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { sanitize, setSalt, sumTokens } from '../lib/events.mjs';
-import { localDir, cloudDir, secret, sweep } from '../lib/places.mjs';
+import { sanitize, setSalt, sumTokens } from './events.mjs';
+import { localDir, cloudDir, secret, sweep } from './places.mjs';
 
 const MAX_TRANSCRIPT = 40e6;
 

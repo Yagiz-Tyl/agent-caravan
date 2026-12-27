@@ -1,9 +1,9 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
 // Fourteen workshops. Each one furnishes one hexagon tile and says where its people work.
 // Returns { seats: [{ x, z, turn, pose, act, screens, chief }], ekran: handle of the big wall display }.
-import { S } from './ekranlar.js';
+import { S } from './screens.js';
 import { rnd } from './kit.js';
-import * as E from './esya.js';
+import * as E from './furniture.js';
 const { K, kutu, karo, yumusak, silindir, cubuk, levha, kanat, acik, koyu } = E, der = Math.PI / 180;
 
 // Helper that places desks and remembers who sits there. Angles in degrees, 0 looks at the viewer.

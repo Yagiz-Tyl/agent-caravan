@@ -2,8 +2,8 @@
 // Every display in the city comes from this one painted sheet. S.<name> says where a picture lies and how it moves.
 // Two stories run through the screens so that they agree with each other: "Fidan" (a plant watering app)
 // and a short vertical video, "Kedin bardağı neden iter?".
-import { L as cev, DIL } from './dil.js';
-import { SATIR } from './en.js';
+import { L as cev, DIL } from './language.js';
+import { SATIR } from './english.js';
 import * as THREE from 'three';
 
 const N = 2048, SANS = '"Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif', MONO = 'ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace';

@@ -6,12 +6,12 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { spawn, spawnSync } from 'node:child_process';
-import { sanitize, setSalt, sumTokens, cleanType, cleanProject, hash } from '../lib/events.mjs';
-import { createOffice } from '../lib/state.mjs';
-import { bolum } from '../lib/departments.mjs';
+import { sanitize, setSalt, sumTokens, cleanType, cleanProject, hash } from '../server/events.mjs';
+import { createOffice } from '../server/state.mjs';
+import { bolum } from '../server/departments.mjs';
 import { fileURLToPath } from 'node:url';
-import { proof, startServer, version } from '../scripts/server.mjs';
-import { secret, sweep } from '../lib/places.mjs';
+import { proof, startServer, version } from '../server/server.mjs';
+import { secret, sweep } from '../server/places.mjs';
 
 const SECRET = 'sk-ant-SECRET-123';
 const base = { session_id: 'sess', transcript_path: `/home/${SECRET}/t.jsonl`, cwd: `/home/${SECRET}`, model: 'claude-opus-5-6' };
@@ -134,7 +134,7 @@ test('a quiet team is forgotten, but not while it waits for you', () => {
   const p = createOffice(); at(p, 1, pre('Bash', '1')); p.tidy(H); assert.equal(chief(p).status, 'left');
 });
 
-const collector = fileURLToPath(new URL('../scripts/collect.mjs', import.meta.url));
+const collector = fileURLToPath(new URL('../server/collect.mjs', import.meta.url));
 const collect = (input, env) => spawnSync(process.execPath, [collector], { input, env: { ...process.env, CLAUDE_CODE_REMOTE: '', AGENT_CARAVAN_HOME: HOME, ...env }, encoding: 'utf8' });
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'caravan-')), HOME = tmp();
 
@@ -197,7 +197,7 @@ test('server refuses other hosts and other sites, and streams new events', async
   server.closeAllConnections(); server.close();
 });
 test('opening twice uses the same server, and a stranger on the port is left alone', { timeout: 30000 }, async () => {
-  const home = tmp(), env = { ...process.env, AGENT_CARAVAN_HOME: home }, opener = fileURLToPath(new URL('../scripts/open.mjs', import.meta.url));
+  const home = tmp(), env = { ...process.env, AGENT_CARAVAN_HOME: home }, opener = fileURLToPath(new URL('../server/open.mjs', import.meta.url));
   const open = () => new Promise((ok) => { let out = ''; const c = spawn(process.execPath, [opener, '--no-browser'], { env, cwd: home }); c.stdout.on('data', (d) => { out += d; }); c.on('close', () => ok(out.trim())); });
   // Same program, someone else's key
   const other = await startServer({ port: 4517, dir: tmp(), key: 'z'.repeat(32) }).catch(() => null);

@@ -1,6 +1,6 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
 // A new project arrives: pick a giant, a palette, the departments it needs, and people for them.
-import { S } from './ekranlar.js';
+import { S } from './screens.js';
 export const DEVLER = ['tosbaga', 'balina', 'fil', 'yengec', 'ejderha', 'suaygiri'], YERLER = [[-31, 9], [31, -9], [6, -92], [-84, -66], [66, -80], [-42, -160], [-140, -120], [-98, 12], [-112, -210]];
 export const KABUK = [['#8a5fa3', '#6b4683'], ['#c26a4a', '#96492f'], ['#c79a3c', '#997225'], ['#3f8f9f', '#2b6c7a'], ['#b85a78', '#8d3f59'], ['#5f8f4d', '#456d37']];
 export const ODA = { arastirma: ['Araştırma', ['tilki'], 4, S.tarayici, 'araştırılıyor'], tasarim: ['Tasarım', ['kedi'], 4, S.tasarim, 'çiziliyor'], arayuz: ['Arayüz', ['kunduz'], 4, S.kod, 'kodlanıyor'], sunucu: ['Sunucu', ['rakun'], 4, S.kod2, 'sunucuya bağlanıyor'], test: ['Test', ['tavsan'], 3, S.test, 'deneniyor'], yayin: ['Yayın', ['penguen'], 3, S.yayin, 'yayına hazır'], senaryo: ['Yazım', ['panda'], 4, S.senaryo, 'yazılıyor'], cekim: ['Çekim', ['rakun'], 4, S.kamera, 'çekiliyor'], seslendirme: ['Seslendirme', ['papagan'], 4, S.ses, 'seslendiriliyor'], kurgu: ['Kurgu', ['kedi'], 4, S.kurgu, 'kurgulanıyor'], meme: ['Meme atölyesi', ['maymun'], 4, S.meme, 'kapağı hazırlanıyor'], hesap: ['Hesap yönetimi', ['geyik'], 4, S.takvim, 'paylaşıma hazır'], analiz: ['Analiz', ['baykus'], 3, S.grafik, 'inceleniyor'] };

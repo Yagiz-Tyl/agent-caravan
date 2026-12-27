@@ -6,7 +6,7 @@ import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { secret } from '../lib/places.mjs';
+import { secret } from './places.mjs';
 import { proof, version } from './server.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));

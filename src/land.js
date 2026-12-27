@@ -2,8 +2,8 @@
 // The land on a giant's back: one piece of ground fitted to the animal, with paths, ponds, waterfalls, trees and houses.
 import * as THREE from 'three';
 import { rnd, clock, detay, isili } from './kit.js';
-import { U as SAAT } from './gun.js';
-import { doku, sabitKur, sabitMat, sabitYukle, sirt } from './model.js';
+import { U as SAAT } from './daylight.js';
+import { doku, sabitKur, sabitMat, sabitYukle, sirt } from './models.js';
 const ADIM = .32, HEX = Math.PI / 6, ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, kar = (a, b, t) => a + (b - a) * t;
 const gn = (x, z) => { const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, p = u * u * (3 - 2 * u), q = v * v * (3 - 2 * v), h = (a, b) => rnd(a * 1.37 + b * 7.13); return kar(kar(h(i, j), h(i + 1, j), p), kar(h(i, j + 1), h(i + 1, j + 1), p), q); };
 const hexD = (x, z, a) => Math.max(Math.abs(x), Math.abs(x) * .5 + Math.abs(z) * .866) - a;

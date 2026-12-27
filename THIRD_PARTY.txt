@@ -1,4 +1,4 @@
-The bundled pages (index.html, office/index.html, office/caravan.js) contain:
+The bundled pages (demo/index.html, world/index.html, world/caravan.js) contain:
 
 three.js 0.180 (https://threejs.org)
 

@@ -8,7 +8,7 @@
             "type": "command",
             "command": "node",
             "args": [
-              "${CLAUDE_PLUGIN_ROOT}/scripts/collect.mjs"
+              "${CLAUDE_PLUGIN_ROOT}/server/collect.mjs"
             ],
             "timeout": 15,
             "async": true

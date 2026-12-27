@@ -1,6 +1,6 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
-// The page is written in Turkish; en.js holds the English wording. Unknown text passes through unchanged.
-import { EN, KALIP } from './en.js';
+// The page is written in Turkish; english.js holds the English wording. Unknown text passes through unchanged.
+import { EN, KALIP } from './english.js';
 const q = new URLSearchParams(location.search).get('lang'), sakli = (() => { try { return localStorage.getItem('caravan-lang'); } catch { return null; } })();
 export const DIL = ['tr', 'en'].includes(q) ? q : sakli ?? (document.documentElement.dataset.dil || ((navigator.language || 'en').startsWith('tr') ? 'tr' : 'en'));
 const bulunan = new Map(); export const eksik = new Set();

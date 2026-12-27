@@ -1,8 +1,8 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
-// Loads the packed creatures (yayin/model/*). Geometry comes as script files, looks as JPEGs, each only when first needed.
+// Loads the packed creatures (world/model/). Geometry comes as script files, looks as pictures, each only when first needed.
 import * as THREE from 'three';
 import { clock, isili } from './kit.js';
-import { deriYukle, devMat, gozKur } from './dev.js';
+import { deriYukle, devMat, gozKur } from './giants.js';
 const KOK = new URL('model/', document.currentScript?.src ?? location.href).href, sc = {}, sayac = { n: 0, bit: 0, f: null }, say = (q) => { sayac.n++; q.then(() => { sayac.bit++; sayac.f?.(); }, () => {}); return q; }, yukle = (u) => (sc[u] ??= say(new Promise((ok, no) => { const s = document.createElement('script'); s.src = KOK + u; s.onload = ok; s.onerror = () => no(new Error('Model okunamadı: ' + u)); document.head.append(s); }))), TL = new THREE.TextureLoader();
 const doku = async (u, renk = true) => { const t = await say(TL.loadAsync(KOK + u)); t.flipY = false; t.anisotropy = 8; if (renk) t.colorSpace = THREE.SRGBColorSpace; return t; };
 // Pictures that arrive after the world is open: decoded off the main thread

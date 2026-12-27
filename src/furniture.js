@@ -3,7 +3,7 @@
 // Things a sitter uses (masa, testTezgahi, mikserMasasi) put the sitter at 0,0 facing +z. Everything else stands on y=0 and shows its front to +z.
 import * as THREE from 'three';
 import { G, rnd } from './kit.js';
-import { S } from './ekranlar.js';
+import { S } from './screens.js';
 
 export const K = { ahsap: '#c98f5a', koyuAhsap: '#8f6040', acikAhsap: '#e0b483', krem: '#dcc9a4', beyaz: '#e6dcc8', komur: '#2e333b', siyah: '#1d2026', metal: '#a9b1b8', pirinc: '#d9a441', yesil: '#3f8a57', acikYesil: '#6bb072', mantar: '#cf9f6a', toprak: '#5b4030', kagit: '#ece2cd' };
 const KITAP = ['#c9564b', '#e0a73a', '#3f7f8f', '#5f8f63', '#7a6bb0', '#f0e2c4', '#d9774f', '#34506b', '#b85c86', '#8fb8a8'];

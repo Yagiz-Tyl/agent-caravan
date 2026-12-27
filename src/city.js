@@ -1,15 +1,15 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
 // Builds one project: the giant, the hexagon city on its back, and the people in it.
-import * as E from './esya.js';
+import * as E from './furniture.js';
 import * as THREE from 'three';
 import { Batch, G, rnd, yakGrup, clay } from './kit.js';
-import { koseGolge } from './kose.js';
-import { ATOLYE } from './atolye.js';
-import { RENK } from './veri.js';
-import { S } from './ekranlar.js';
-import { maskot } from './maskot.js';
-import { devKur } from './model.js';
-import { araziKur } from './arazi.js';
+import { koseGolge } from './corner-shadows.js';
+import { ATOLYE } from './workshops.js';
+import { RENK } from './sample-team.js';
+import { S } from './screens.js';
+import { maskot } from './mascot.js';
+import { devKur } from './models.js';
+import { araziKur } from './land.js';
 export const W = 7.27, Z = 6.3, yer = ([c, r]) => [W * (c + r / 2), Z * r], halka = ([c, r]) => (Math.abs(c) + Math.abs(r) + Math.abs(c + r)) / 2, KAT = [4.3, 3.1, 1.9, .4], HEX = Math.PI / 6;
 const shade = (c, k) => '#' + new THREE.Color(c).multiplyScalar(k).getHexString();
 

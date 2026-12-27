@@ -2,8 +2,8 @@
 // The place everyone is walking to: sky, sun and the garden islands on the horizon.
 import * as THREE from 'three';
 import { clock } from './kit.js';
-import { sabitAc } from './model.js';
-import { U, YON, IL, YAN } from './gun.js';
+import { sabitAc } from './models.js';
+import { U, YON, IL, YAN } from './daylight.js';
 export { YON, IL, YAN };
 // Smooth noise read from a small random picture: one fetch where a formula would need dozens of steps
 const kum = new Uint8Array(256 * 256); { let t = 7; for (let i = 0; i < kum.length; i++) { t = (Math.imul(t, 1103515245) + 12345) >>> 0; kum[i] = (t >>> 16) & 255; } }

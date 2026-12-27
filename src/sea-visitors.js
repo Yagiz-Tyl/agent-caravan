@@ -2,8 +2,8 @@
 // Now and then something passes through the open water: dolphins and a humpback by day, glowing jellyfish at night.
 import * as THREE from 'three';
 import { clock, detay } from './kit.js';
-import { U as SAAT, IL, YAN } from './gun.js';
-import { devAc, devKur } from './model.js';
+import { U as SAAT, IL, YAN } from './daylight.js';
+import { devAc, devKur } from './models.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, ar = (a, b) => a + Math.random() * (b - a);
 
 // A dolphin, one unit long, nose toward +z: a lofted body and five thin fins

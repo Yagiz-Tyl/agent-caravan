@@ -23,10 +23,10 @@ Earlier copies
 
 3D models
 
-    The 3D models in office/model/ are separate works that ship next to the
+    The 3D models in world/model/ are separate works that ship next to the
     program. They have terms of their own. They stay with the author:
     you may use and pass them on as part of Agent Caravan, but not sell them,
-    or use them elsewhere. The terms are in office/model/LICENSE.txt. They were
+    or use them elsewhere. The terms are in world/model/LICENSE.txt. They were
     generated with Meshy (https://www.meshy.ai) from the author's descriptions,
     then repacked. The program also runs with other models in the same format.
 
@@ -40,5 +40,5 @@ Trademarks
     Claude and Claude Code are trademarks of Anthropic. The small visitor who
     sits in the owner's chair is drawn after the Claude Code mascot, which
     belongs to Anthropic and is not covered by this license. It lives in one
-    file, src/maskot.js, so it can be replaced. This project is not affiliated
+    file, src/mascot.js, so it can be replaced. This project is not affiliated
     with or endorsed by Anthropic.

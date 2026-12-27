@@ -2,7 +2,7 @@
 // The crew. Every agent of one species is drawn in a single call; bones live in one small texture.
 import * as THREE from 'three';
 import { kumas, crewDepth, rnd } from './kit.js';
-export { ekipAc as modelleriAc } from './model.js';
+export { ekipAc as modelleriAc } from './models.js';
 const NB = 12, PAR = [-1, 0, 1, 1, 3, 1, 5, 0, 7, 0, 9, 0];
 const s = Math.sin, _e = new THREE.Euler(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), ONE = new THREE.Vector3(1, 1, 1), _t = new THREE.Matrix4();
 

@@ -64,3 +64,5 @@ To change it, run `npm install`, `npm test` and `npm run build` inside `src/`. F
 © 2026 Yağız Tüylü. Free to use, change and share for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Keep the [author lines](NOTICE) with every copy. **Commercial use, including at a company, needs permission:** [ask here](https://github.com/Yagiz-Tyl/agent-caravan/issues).
 
 The 3D models have [their own terms](world/model/LICENSE.txt) and may not be sold or used in another project. Other notices: [NOTICE](NOTICE), [THIRD_PARTY.txt](THIRD_PARTY.txt). Not affiliated with Anthropic.
+
+Contact: yagizztuylu@gmail.com

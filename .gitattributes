@@ -1,0 +1,5 @@
+# GitHub language bar: count the source, not the built pages.
+world/** linguist-generated=true
+demo/** linguist-generated=true
+src/page/** linguist-detectable=false
+index.html linguist-detectable=false

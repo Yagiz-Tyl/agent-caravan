@@ -21,14 +21,14 @@ function yunusGeo() {
 }
 // A jellyfish: bell, inner bell, frilled arms, long threads, and the glow it leaves on the water above. x of `tur` says which, y how far along
 function denizanasiGeo() {
-  const P = [], A = [], T = [], can = (R, H, tur, dal) => { const n0 = P.length / 3, S = 14, M = 40; for (let i = 0; i <= S; i++) for (let j = 0; j <= M; j++) { const u = i / S, a = j / M * 6.2832, e = u * 1.75, r = Math.sin(Math.min(e, 1.5708)) * (e > 1.5708 ? 1 - (e - 1.5708) * .55 : 1) * R * (1 + dal * Math.cos(a * 8) * u * u), y = Math.cos(e) * H - (u > .93 ? .03 * Math.cos(a * 16) : 0); P.push(Math.sin(a) * r, y, Math.cos(a) * r); A.push(tur, u, a); if (i && j) { const q = n0 + i * (M + 1) + j; T.push(q - M - 2, q - 1, q - M - 1, q - M - 1, q - 1, q); } } };
+  const P = [], A = [], T = [], can = (R, H, tur, dal) => { const n0 = P.length / 3, S = 10, M = 26; for (let i = 0; i <= S; i++) for (let j = 0; j <= M; j++) { const u = i / S, a = j / M * 6.2832, e = u * 1.75, r = Math.sin(Math.min(e, 1.5708)) * (e > 1.5708 ? 1 - (e - 1.5708) * .55 : 1) * R * (1 + dal * Math.cos(a * 8) * u * u), y = Math.cos(e) * H - (u > .93 ? .03 * Math.cos(a * 16) : 0); P.push(Math.sin(a) * r, y, Math.cos(a) * r); A.push(tur, u, a); if (i && j) { const q = n0 + i * (M + 1) + j; T.push(q - M - 2, q - 1, q - M - 1, q - M - 1, q - 1, q); } } };
   can(1, .82, 0, .035); can(.62, .46, 1, .12);
   const serit = (x, z, uz, en, tur, f) => { const n0 = P.length / 3, S = 18, a = Math.atan2(x, z); for (let i = 0; i <= S; i++) for (const s of [-1, 1]) { const u = i / S, w = en * (tur === 2 ? (1 - u) ** .6 * (1 + .5 * Math.sin(u * 26 + f)) : 1 - u * .7); P.push(x * (1 - u * .35) + Math.cos(a) * s * w, -.08 - u * uz, z * (1 - u * .35) - Math.sin(a) * s * w); A.push(tur, u, f + s * .2); if (i && s > 0) { const q = n0 + i * 2; T.push(q - 2, q, q - 1, q - 1, q, q + 1); } } };
   for (let k = 0; k < 5; k++) { const a = k * 1.2566; serit(Math.sin(a) * .22, Math.cos(a) * .22, 1.9 + (k % 2) * .5, .15, 2, k * 2.1); } for (let k = 0; k < 18; k++) { const a = k * .349; serit(Math.sin(a) * .9, Math.cos(a) * .9, 2.6 + (k * 7 % 5) * .35, .013, 3, k * 1.7); }
   { const n0 = P.length / 3; for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x, 0, z); A.push(4, x, z); } T.push(n0, n0 + 2, n0 + 1, n0, n0 + 3, n0 + 2); }
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('tur', new THREE.Float32BufferAttribute(A, 3)); g.setIndex(T); g.computeVertexNormals(); return g;
 }
-export function misafirKur(scene, halka) {
+export function misafirKur(scene, dip, halka) {
   const kok = new THREE.Group(); scene.add(kok); const PX = { value: 900 };
   /* spray: a pool of drops thrown by whoever breaks the surface */
   const DN = 900, dp = new Float32Array(DN * 3), dv = new Float32Array(DN * 4), dg = new THREE.BufferGeometry(); dv.fill(-99); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3)); dg.setAttribute('h', new THREE.BufferAttribute(dv, 4)); const db = new Float32Array(DN).fill(1); dg.setAttribute('b', new THREE.BufferAttribute(db, 1)); let dAt = 0;
@@ -38,15 +38,15 @@ export function misafirKur(scene, halka) {
   /* dolphins */
   const YN = 5, yMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .26, side: THREE.DoubleSide }), kiv = new THREE.InstancedBufferAttribute(new Float32Array(YN), 1); yMat.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float kiv;').replace('#include <begin_vertex>', '#include <begin_vertex>\nfloat kb = kiv * position.z; transformed.y += kb * position.z * .9 + (position.z < -.2 ? kiv * .0 : 0.); transformed.z -= kb * position.y;'); };
   let yunus = null; const yunusKur = () => { if (yunus) return; const g = yunusGeo(); g.setAttribute('kiv', kiv); yunus = new THREE.InstancedMesh(g, yMat, YN); yunus.frustumCulled = false; yunus.castShadow = false; yunus.visible = false; kok.add(yunus); };
-  /* jellyfish: drawn as if seen through the surface. Depth comes from the point where the sight line meets the water, so the giants still cover them */
-  const JN = 16, jm = new Float32Array(JN * 4), jr = new Float32Array(JN * 4); let jel = null; const jelKur = () => { if (jel) return; const g = denizanasiGeo(); g.setAttribute('yer', new THREE.InstancedBufferAttribute(jm, 4)); g.setAttribute('renk', new THREE.InstancedBufferAttribute(jr, 4)); g.instanceCount = JN; jel = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uT: clock, detay, k: { value: 0 } },
+  /* jellyfish: under the surface, all over the sea except above the sand road */
+  const JN = 84, jm = new Float32Array(JN * 4), jr = new Float32Array(JN * 4); let jel = null, jn = 0; const jelKur = () => { if (jel) return; const g = denizanasiGeo(); g.setAttribute('yer', new THREE.InstancedBufferAttribute(jm, 4)); g.setAttribute('renk', new THREE.InstancedBufferAttribute(jr, 4)); g.instanceCount = JN; jel = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uT: clock, detay, k: { value: 0 } },
     vertexShader: `attribute vec3 tur;attribute vec4 yer,renk;uniform float uT;varying vec3 vT,vR,vN,vE;varying float vD,vF;
     void main(){float f=renk.w,n=uT*1.5*(.8+.4*fract(f*3.7))+f*20.,at=.5+.5*sin(n),e=tur.y;vec3 p=position,N=normal;vT=tur;vR=renk.rgb;vF=f;float eg=sin(uT*.23+f*9.)*.35;
       if(tur.x<1.5){float s=mix(1.07,.80,at*at);p.xz*=mix(1.,s,e*e);p.y*=mix(.94,1.12,at);}
       else if(tur.x<3.5){float g=.16+.24*e;p.x+=sin(uT*.9+f*7.+e*4.+tur.z)*g*e;p.z+=cos(uT*.75+f*5.+e*3.6+tur.z*1.7)*g*e;p.y*=mix(1.,1.18,sin(n-.9)*.5+.5);p.xz-=vec2(sin(f*40.),cos(f*40.))*e*e*.9;}
       p.xy=mat2(cos(eg),sin(eg),-sin(eg),cos(eg))*p.xy;vec3 w=vec3(yer.x,yer.y+at*.35,yer.z)+p*yer.w;if(tur.x>3.5){w=vec3(yer.x+position.x*yer.w*3.4,.04,yer.z+position.z*yer.w*3.4);}
-      vec3 E=cameraPosition,S=w.y<0.?E+(w-E)*(E.y/(E.y-w.y)):w;vec4 cs=projectionMatrix*viewMatrix*vec4(S,1.);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
-      vec2 dl=vec2(sin(S.x*.9+uT*1.7)+sin(S.z*.7-uT*1.3),sin(S.z*1.1+uT*1.5))*.0016;gl_Position.xy+=dl*gl_Position.w*step(tur.x,3.5);gl_Position.z=(cs.z/cs.w-.00035)*gl_Position.w;vD=max(0.,-w.y);vN=N;vE=normalize(E-w);}`,
+      vec3 E=cameraPosition,S=w.y<0.?E+(w-E)*(E.y/(E.y-w.y)):w;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);
+      vec2 dl=vec2(sin(S.x*.9+uT*1.7)+sin(S.z*.7-uT*1.3),sin(S.z*1.1+uT*1.5))*.0016;gl_Position.xy+=dl*gl_Position.w*step(tur.x,3.5);vD=max(0.,-w.y);vN=N;vE=normalize(E-w);}`,
     fragmentShader: `uniform float uT,k;uniform sampler2D detay;varying vec3 vT,vR,vN,vE;varying float vD,vF;void main(){vec3 c;float su=exp(-vD*.085);
       if(vT.x>3.5){float d=length(vT.yz);if(d>1.)discard;float n=texture2D(detay,vT.yz*.35+vec2(uT*.02,vF)).r;c=vR*pow(1.-d,2.4)*(.35+.5*n)*.55;su=1.;}
       else if(vT.x<1.5){float r=pow(1.-abs(dot(normalize(vN),vE)),1.8),cz=pow(.5+.5*cos(vT.z*(vT.x<.5?16.:8.)),6.)*smoothstep(.1,.6,vT.y);c=vR*(.16+r*.85+cz*.32)+vec3(.8,1.,1.)*(smoothstep(.90,.97,vT.y)*.55+smoothstep(.16,.0,vT.y)*.25);if(vT.x>.5)c=c*.7+vec3(1.,.55,.85)*.14*(1.-vT.y);}
@@ -54,7 +54,7 @@ export function misafirKur(scene, halka) {
       gl_FragColor=vec4(c*su*k,1.);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
-      }` })); jel.frustumCulled = false; jel.layers.set(1); jel.renderOrder = 1; jel.visible = false; kok.add(jel); };
+      }` })); jel.frustumCulled = false; jel.layers.set(1); jel.renderOrder = -1; jel.visible = false; kok.add(jel); };
   /* the humpback borrows the giant whale's sculpt, darker and a third of the size */
   let bal = null; const balKur = async () => { if (bal) return bal; await devAc('balina'); const d = devKur('balina'), g = new THREE.Group(); d.m.material = d.m.material.clone(); d.m.material.color.setRGB(.50, .62, .74); d.m.kat(false); d.m.frustumCulled = false; g.add(d.m); g.scale.setScalar(.44); g.visible = false; const k = {}; for (const b of d.kemik) (k[b.ad.replace(/^kuyruk2$/, 'uc')] ??= []).push(b); kok.add(g); return bal = { g, k, goz: d.goz }; };
 
@@ -63,7 +63,10 @@ export function misafirKur(scene, halka) {
   const bos = (x, z, sehir, r = 34) => sehir.every((c) => Math.hypot(c.root.position.x - x, c.root.position.z - z) > r), yol = (u, w) => [IL.x * u + YAN.x * w, IL.z * u + YAN.z * w];
   const basla = { async yunus(sehir, ufuk) { yunusKur(); const [x, z, y] = ufuk ? [...yol(50, 58), YON2 - 1.15] : Math.random() < .5 ? [-108, -88, .32] : [112, -70, -.35]; return { tur: 'yunus', x, z, y, t: 0, sur: 17, L: Array.from({ length: YN }, (_, i) => ({ g: i * .55 + ar(0, .3), yan: (i - 2) * 6.5 + ar(-1.5, 1.5), boy: ar(10, 13), son: 0 })) }; },
     async balina(sehir, ufuk) { const B = await balKur(); const [x, z, y] = ufuk ? [...yol(92, 52), YON2 - 1.35] : [-88, -96, .95]; return { tur: 'balina', B, x, z, y, t: 0, sur: 15 }; },
-    async denizanasi(sehir, ufuk) { jelKur(); const RENK = [[.12, .75, 1], [.25, .95, .85], [.62, .42, 1], [1, .42, .78], [.2, .6, 1]], n0 = []; for (let i = 0, d = 0; i < JN && d < 400; d++) { const buyuk = i < 3, [x, z] = ufuk ? yol(ar(-60, 150), ar(-95, 100)) : [ar(-118, 112), ar(-150, 34)]; if (!bos(x, z, sehir, 33) || n0.some(([a, b]) => Math.hypot(a - x, b - z) < (buyuk ? 26 : 13))) continue; n0.push([x, z]); const b = buyuk ? ar(4.6, 6.4) : ar(1.6, 3.2); jm.set([x, -b * .95 - .6, z, b], i * 4); const c = RENK[i % 5]; jr.set([...c, Math.random()], i * 4); i++; } for (const a of ['yer', 'renk']) jel.geometry.attributes[a].needsUpdate = true; return { tur: 'denizanasi', t: 0, sur: 48 }; } };
+    async denizanasi(sehir, ufuk) { jelKur(); const RENK = [[.12, .75, 1], [.25, .95, .85], [.62, .42, 1], [1, .42, .78], [.2, .6, 1]], n0 = []; let ob = null; for (let i = 0, d = 0; i < JN && d < 4000; d++) { // loose groups all over the sea: a middle first, then a few neighbours around it
+      if (!ob || ob.n-- < 1) { const u = ar(-190, 250), w = ar(-1, 1); ob = { m: ufuk ? yol(ar(-40, 420), w * 190) : yol(u, w * 210), n: 2 + Math.random() * 7 | 0 }; }
+      const r = Math.sqrt(Math.random()) * 58, h = Math.random() * 6.283, x = ob.m[0] + Math.sin(h) * r, z = ob.m[1] + Math.cos(h) * r, buyuk = i % 9 === 0, b = buyuk ? ar(4.6, 6.6) : ar(1.7, 3.4);
+      if (dip.serit(x, z, b + 6) || !bos(x, z, sehir, 30) || n0.some(([a, c]) => Math.hypot(a - x, c - z) < (buyuk ? 20 : 9))) continue; n0.push([x, z]); jm.set([x, -b * 1.2 - ar(2, 13), z, b], i * 4); jr.set([...RENK[(i / 3 | 0) % 5], Math.random()], i * 4); jn = ++i; } jel.geometry.instanceCount = jn; for (const a of ['yer', 'renk']) jel.geometry.attributes[a].needsUpdate = true; return { tur: 'denizanasi', t: 0, sur: 48 }; } };
   const YON2 = Math.atan2(IL.x, IL.z);
   o.cagir = async (tur, sehir, ufuk) => { if (o.kuruluyor) return; o.kuruluyor = 1; try { o.bitir(); o.an = await basla[tur](sehir, ufuk); o.an.ufuk = ufuk; } catch {} o.kuruluyor = 0; };
   o.bitir = () => { if (yunus) yunus.visible = false; if (jel) jel.visible = false; if (bal) bal.g.visible = false; o.an = null; o.bekle = ar(45, 95); };

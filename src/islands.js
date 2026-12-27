@@ -24,7 +24,7 @@ function kur({ R, h: H0, en, t: T, u: ucurum, ev, agac, fener, isk }) {
   const dik = (a) => ss(1 - ucurum - .13, 1 - ucurum + .13, gn(Math.cos(a) * 1.15 + T * 2, Math.sin(a) * 1.15 + T) * 1.25 - .12);
   const pad = [];
   // beach and cliff only shape the coast; further in both climb to the same rolling meadow
-  const ham = (x, z) => { const r = Math.hypot(x, z), a = Math.atan2(z, x), d = kiyiR(a) - r, k = dik(a + (gn(x * .16 + T, z * .16) - .5) * .55); if (d < 0) return [Math.max(-5, d * (.35 + 1.3 * k)), d, k];
+  const ham = (x, z) => { const r = Math.hypot(x, z), a = Math.atan2(z, x), d = kiyiR(a) - r, k = dik(a + (gn(x * .16 + T, z * .16) - .5) * .55); if (d < 0) return [Math.max(-38, d * (.35 + 1.3 * k) - Math.max(0, -d - 3) ** 2 * .07), d, k];
     const tepe = .5 + .85 * gn(x * .07 + T, z * .07) + (gn(x * .2, z * .2 + T) - .5) * .25, ic = .85 * ss(0, 3.4, d) + H0 * tepe * ss(.09, .66, d / (d + r)) * ss(1.5, 4, d), ucu = H0 * (.34 + .3 * gn(x * .1 + 5, z * .1 + T)) * k * ss(-.1, 1.5, d) + (gn(x * .5, z * .5) - .5) * .5 * k, f = ss(-1.6, 1.6, ucu - ic); return [kar(ic, ucu, f) + 1.6 * f * (1 - f) * ss(.3, 2, d), d, k]; };
   const Y = (x, z) => { let y = ham(x, z)[0]; for (const q of pad) { const l = Math.hypot(x - q[0], z - q[1]); if (l < q[2] + 2.6) y = kar(y, q[3], ss(q[2] + 2.6, q[2], l)); } return y; };
   // level places for buildings: the flattest free ground well inside the coast
@@ -39,7 +39,7 @@ function kur({ R, h: H0, en, t: T, u: ucurum, ev, agac, fener, isk }) {
   // boulders where the cliffs meet the sea, and now and then a stack standing just off them
   for (let i = 0; i < 26; i++) { const a = i * .2417 + rnd(i + T) * .2; if (dik(a) < .55 || rnd(i * 3 + T) < .35) continue; const uz = i % 7 === 0, boy = uz ? 5 + rnd(i) * 4 : 1.6 + rnd(i * 5) * 2.2, r = kiyiR(a) + (uz ? 4.5 : .4); L.kaya.push([Math.cos(a) * r, -boy * .3, Math.sin(a) * r, boy, rnd(i * 7) * 6.28]); }
   /* ground: rings around the middle, close together where the beach and the cliffs are */
-  const HA = [0, .1, .2, .3, .39, .47, .54, .60, .655, .705, .75, .79, .825, .855, .88, .902, .922, .94, .956, .97, .983, .995, 1.006, 1.02, 1.045, 1.09, 1.18], S = Math.round(R * 3.6), P = [], K = [], I = [];
+  const HA = [0, .1, .2, .3, .39, .47, .54, .60, .655, .705, .75, .79, .825, .855, .88, .902, .922, .94, .956, .97, .983, .995, 1.006, 1.02, 1.045, 1.09, 1.18, 1.34, 1.6, 2, 2.5], S = Math.round(R * 3.6), P = [], K = [], I = [];
   for (let j = 0; j < HA.length; j++) for (let i = 0; i < S; i++) { const a = i / S * 6.2832, r = kiyiR(a) * HA[j], x = Math.cos(a) * r, z = Math.sin(a) * r, [, d, k] = ham(x, z), y = Y(x, z); let ao = 1; for (const q of dolu) { const l = Math.hypot(x - q[0], z - q[1]); if (l < q[2] + 1) ao = Math.min(ao, kar(.62, 1, ss(q[2] * .3, q[2] + 1, l))); } P.push(x, y, z); K.push((1 - k) * ss(5.2, 2.8, d + (gn(x * .5, z * .5) - .5) * 2.4), ss(.35, .7, k) * ss(2.4, 1.2, d), ao, ss(.5, .05, y) * .8); if (j) { const n = (j - 1) * S + i, m = (j - 1) * S + (i + 1) % S; I.push(n, m, n + S, m, m + S, n + S); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('kat', new THREE.Float32BufferAttribute(K, 4)); g.setIndex(I); g.computeVertexNormals(); g.computeBoundingSphere();
   /* shallows and surf around it */

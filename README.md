@@ -2,7 +2,7 @@
 
 **Watch your Claude Code agents work in a live 3D world.** Every project is a city on the back of a giant animal, and every agent has a seat in it.
 
-![A giant tortoise and a whale carry small cities toward a sunset with floating gardens](media/horizon.gif)
+[![Six giant animals, an elephant, a tortoise, a dragon, a crab, a whale and a hippo, walk through the sea with small cities on their backs](media/caravan.webp)](https://yagiz-tyl.github.io/agent-caravan/)
 
 **[Try the live demo in your browser](https://yagiz-tyl.github.io/agent-caravan/)**, with a sample team and nothing to install.
 

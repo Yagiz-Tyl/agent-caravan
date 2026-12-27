@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { rnd, clock, detay, isili } from './kit.js';
 import { U as SAAT } from './daylight.js';
+import { KUM, OFF, GURULTU } from './horizon.js';
 import { doku, sabitKur, sabitMat, sabitYukle, sirt } from './models.js';
 const ADIM = .32, HEX = Math.PI / 6, ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, kar = (a, b, t) => a + (b - a) * t;
 const gn = (x, z) => { const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j, p = u * u * (3 - 2 * u), q = v * v * (3 - 2 * v), h = (a, b) => rnd(a * 1.37 + b * 7.13); return kar(kar(h(i, j), h(i + 1, j), p), kar(h(i, j + 1), h(i + 1, j + 1), p), q); };
@@ -30,7 +31,10 @@ export async function araziYukle() {
       vec3 c = mix(mix(g, y, ky), r, kr); c = mix(c, c * vec3(.42, .5, .5), vKat.w); diffuseColor.rgb = c * vKat.z;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, .35, vKat.w);'); };
   // The islands in the sea: the same ground, with sand where the paths would be
-  adaZemin = new THREE.MeshStandardMaterial({ roughness: .95 }); adaZemin.onBeforeCompile = (s) => { zemin.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('vec3 y = texture2D(yol, vP.xz * .34).rgb * 1.08;', 'vec3 y = vec3(.78, .60, .36) * (.84 + .32 * b2.g);'); }; adaZemin.customProgramCacheKey = () => 'ada';
+  adaZemin = new THREE.MeshStandardMaterial({ roughness: .95 }); adaZemin.onBeforeCompile = (s) => { zemin.onBeforeCompile(s); s.fragmentShader = s.fragmentShader.replace('vec3 y = texture2D(yol, vP.xz * .34).rgb * 1.08;', 'vec3 y = vec3(.78, .60, .36) * (.84 + .32 * b2.g);')
+    // deeper down the island melts into the same blue as the open sea around it
+    .replace('#include <common>', `#include <common>\nuniform vec3 derin[2];uniform vec2 off;varying vec3 vYer;${GURULTU}`).replace('#include <opaque_fragment>', '#include <opaque_fragment>\nif(vSu<-5.){vec2 yz=cameraPosition.xz+(vYer.xz-cameraPosition.xz)*(cameraPosition.y/(cameraPosition.y-vYer.y));gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(derin[0],derin[1],smoothstep(.3,.8,fb((yz+off)*.0385))),smoothstep(-5.,-17.,vSu));}');
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vYer;').replace('#include <project_vertex>', '#include <project_vertex>\nvYer=(modelMatrix*vec4(transformed,1.)).xyz;'); Object.assign(s.uniforms, { derin: SAAT.dn, off: OFF, kum: KUM }); }; adaZemin.customProgramCacheKey = () => 'ada';
   // Loose rocks wear the same stone as the cliffs, with grass only where they face the sky
   const kaya = new THREE.MeshStandardMaterial({ roughness: .95 }); kaya.onBeforeCompile = (s) => { isili(s); Object.assign(s.uniforms, { cim: { value: cim }, tas: { value: tas }, detay }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP; varying vec3 vN; varying float vH;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position * length(instanceMatrix[0].xyz); vN = normal; vH = position.y;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D cim, tas, detay; varying vec3 vP; varying vec3 vN; varying float vH;').replace('#include <map_fragment>', `vec3 dn = normalize(vN); vec4 b2 = texture2D(detay, vP.xz * .27 + vP.y * .11); vec2 w = dn.xz * dn.xz; w /= max(w.x + w.y, .001); vec3 r = texture2D(tas, vP.zy * vec2(.16, .2)).rgb * w.x + texture2D(tas, vP.xy * vec2(.16, .2)).rgb * w.y; r *= (.75 + .5 * b2.g) * mix(.62, 1.1, smoothstep(0., 1.3, vH)); vec3 g = texture2D(cim, vP.xz * .19).rgb * vec3(1.05, 1.06, .85); diffuseColor.rgb *= mix(r, g, smoothstep(.62, .8, dn.y + (b2.g - .5) * .5));`); }; sabitMat('kaya', kaya);

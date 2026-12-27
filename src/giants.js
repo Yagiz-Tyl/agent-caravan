@@ -14,8 +14,8 @@ export const DERI = {
 const deri = { value: Object.assign(new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1), { needsUpdate: true }) }; export const deriYukle = (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; deri.value = t; };
 const ORTAK = `uniform float uT;uniform sampler2D detay,deri;uniform vec3 kanal,olcu;uniform float dis;varying vec3 vR,vRn,vW;varying float vInce;
   // height and its slope along the screen, sampled a pixel apart: smooth, unlike the slope of a computed value
-  vec3 duz(vec2 u){vec2 a=dFdx(u),b=dFdy(u);float h=dot(kanal,textureGrad(deri,u,a,b).rgb);return vec3(h,dot(kanal,textureGrad(deri,u+a,a,b).rgb)-h,dot(kanal,textureGrad(deri,u+b,a,b).rgb)-h);}
-  vec3 deriH(){vec3 a=pow(abs(normalize(vRn)),vec3(5.));a/=a.x+a.y+a.z;a=max(a-.12,0.);a/=a.x+a.y+a.z;vec3 p=vR*olcu.x;return duz(p.zy)*a.x+duz(p.xz)*a.y+duz(p.xy)*a.z;}`;
+  vec3 duz(vec2 u,vec2 a,vec2 b){float h=dot(kanal,textureGrad(deri,u,a,b).rgb);return vec3(h,dot(kanal,textureGrad(deri,u+a,a,b).rgb)-h,dot(kanal,textureGrad(deri,u+b,a,b).rgb)-h);}
+  vec3 deriH(float yakin){vec3 a=pow(abs(normalize(vRn)),vec3(5.));a/=a.x+a.y+a.z;a=max(a-.12,0.);a/=a.x+a.y+a.z;vec3 p=vR*olcu.x,x=dFdx(p),y=dFdy(p),r=vec3(0.);if(yakin<=0.)return r;if(a.x>0.)r+=duz(p.zy,x.zy,y.zy)*a.x;if(a.y>0.)r+=duz(p.xz,x.xz,y.xz)*a.y;if(a.z>0.)r+=duz(p.xy,x.xy,y.xy)*a.z;return r;}`;
 export function devMat(ad, map, normalMap) {
   const D = DERI[ad], m = new THREE.MeshStandardMaterial({ map, normalMap, roughness: D.puruz, color: new THREE.Color(1.16, 1.16, 1.16) }); m.normalScale.set(1.15, -1.15);
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uT: clock, detay, deri, kanal: { value: new THREE.Vector3(...D.kanal) }, olcu: { value: new THREE.Vector3(D.sik, D.renk, D.kabar) }, dis: { value: D.fildisi ?? 0 } });
@@ -23,7 +23,7 @@ export function devMat(ad, map, normalMap) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + ORTAK)
       // colour: cracks a little darker, everything near the sea darker and shinier
       .replace('#include <map_fragment>', `#include <map_fragment>
-        vec3 dokuN=texture2D(normalMap,vNormalMapUv).xyz;float yakin=clamp(1.6-length(fwidth(vR))*olcu.x*26.,0.,1.),hD;yakin*=1.-dis*smoothstep(.06,.16,diffuseColor.g-diffuseColor.b)*.92;vec3 hG=deriH();hD=mix(.5,hG.x,yakin);
+        vec3 dokuN=texture2D(normalMap,vNormalMapUv).xyz;float yakin=clamp(1.6-length(fwidth(vR))*olcu.x*26.,0.,1.),hD;yakin*=1.-dis*smoothstep(.06,.16,diffuseColor.g-diffuseColor.b)*.92;vec3 hG=deriH(yakin);hD=mix(.5,hG.x,yakin);
         float alt=texture2D(detay,vW.xz*.06+vW.y*.05).r;float islak=smoothstep(3.4,.2,vW.y+(alt-.5)*3.2);
         diffuseColor.rgb*=(1.+(hD-.5)*olcu.y*yakin*1.4)*mix(1.,.58,islak)*(.93+.14*texture2D(detay,vR.xz*.05+vR.y*.03).g);`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor=mix(roughness-(hD-.5)*.3*yakin,.16,islak);')
@@ -38,10 +38,10 @@ export function devMat(ad, map, normalMap) {
         #include <opaque_fragment>`); };
   m.customProgramCacheKey = () => 'dev'; return m; }
 
-/* Eyes: a real ball in the socket, with two lids that turn around it. Both eyes of a giant are one mesh */
-let bicim; const gozGeo = () => { if (bicim) return bicim; const P = [], N = [], K = [], T = [], ek = (g, kisim, goz) => { const n = P.length / 3, p = g.attributes.position, u = g.attributes.normal; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(u.getX(i), u.getY(i), u.getZ(i)); K.push(kisim, goz); } for (const i of g.index.array) T.push(n + i); }, KR = 1.075, kap = () => new THREE.SphereGeometry(KR, 36, 14, 0, Math.PI * 2, 0, Math.PI / 2), dudak = () => new THREE.TorusGeometry(KR, .062, 10, 36, Math.PI).rotateX(Math.PI / 2);
-  for (const g of [0, 1]) { ek(new THREE.SphereGeometry(1, 48, 32), 0, g); ek(kap(), 1, g); ek(dudak(), 1, g); ek(kap().rotateZ(Math.PI), 2, g); ek(dudak().scale(1, 1, 1), 2, g); }
-  bicim = new THREE.BufferGeometry(); bicim.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); bicim.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); bicim.setAttribute('kis', new THREE.Float32BufferAttribute(K, 2)); bicim.setIndex(T); return bicim; };
+/* Eyes: a real ball in the socket, with two lids that turn around it. Both eyes of a giant are one mesh; `uzak` is the lighter one for the far views */
+const bicim = []; const gozGeo = (uzak) => { if (bicim[uzak]) return bicim[uzak]; const e = uzak ? .5 : 1, P = [], N = [], K = [], T = [], ek = (g, kisim, goz) => { const n = P.length / 3, p = g.attributes.position, u = g.attributes.normal; for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(u.getX(i), u.getY(i), u.getZ(i)); K.push(kisim, goz); } for (const i of g.index.array) T.push(n + i); }, KR = 1.075, kap = () => new THREE.SphereGeometry(KR, 36 * e, 14 * e, 0, Math.PI * 2, 0, Math.PI / 2), dudak = () => new THREE.TorusGeometry(KR, .062, 10 * e, 36 * e, Math.PI).rotateX(Math.PI / 2);
+  for (const g of [0, 1]) { ek(new THREE.SphereGeometry(1, 48 * e, 32 * e), 0, g); ek(kap(), 1, g); ek(dudak(), 1, g); ek(kap().rotateZ(Math.PI), 2, g); ek(dudak().scale(1, 1, 1), 2, g); }
+  const g = bicim[uzak] = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('kis', new THREE.Float32BufferAttribute(K, 2)); g.setIndex(T); return g; };
 export function gozKur(ad, h, bas) {
   const D = DERI[ad], U = { uE: { value: [0, 1].map(() => new THREE.Matrix4()) }, uB: { value: [0, 1].map(() => new THREE.Vector2()) }, uK: { value: [0, 1].map(() => new THREE.Vector2(...D.ac)) }, i1: { value: new THREE.Color(D.iris[0]) }, i2: { value: new THREE.Color(D.iris[1]) }, kp: { value: new THREE.Color(D.kapak).multiplyScalar(1.12) }, bbk: { value: D.bebek }, uT: clock, detay, deri, isik: { value: new THREE.Vector3(-.42, .5, .76).normalize() } };
   const up = new THREE.Vector3(0, 1, 0), cer = h.goz.map(({ p, n, r }, i) => { const Z = new THREE.Vector3(...n).normalize(), X = up.clone().cross(Z).normalize().applyAxisAngle(Z, -(D.egim ?? 0) * Math.sign(Z.x)), Y = Z.clone().cross(X), R = r * (ad === 'yengec' ? 1.06 : D.boy ?? 1.5), c = new THREE.Vector3(...p).addScaledVector(Z, -R * (ad === 'yengec' ? .92 : D.derin ?? .8)).sub(bas.ev); const m = new THREE.Matrix4().makeBasis(X, Y, Z).scale(new THREE.Vector3(R, R, R)).setPosition(c); U.uE.value[i].copy(m); return { m, ters: m.clone().invert(), R, c }; });
@@ -64,10 +64,10 @@ export function gozKur(ad, h, bas) {
       .replace('#include <opaque_fragment>', `{vec3 vv=normalize(vViewPosition),N=normalize(vNormal);float gl=smoothstep(.955,.972,dot(N,normalize(isik+vv*.35))),g2=smoothstep(.985,.992,dot(N,normalize(vec3(.45,-.35,.8))));float ac=smoothstep(vA+.02,vA-.2,yu);
         outgoingLight+=top*(vec3(1.5,1.42,1.32)*gl*ac+vec3(.5,.55,.65)*g2*.5+vec3(.5,.62,.85)*pow(1.-clamp(dot(N,vv),0.,1.),3.)*.5*ac);}
         #include <opaque_fragment>`); }; mat.customProgramCacheKey = () => 'goz';
-  const m = new THREE.Mesh(gozGeo(), mat); m.frustumCulled = false; bas.add(m);
+  const m = new THREE.Mesh(gozGeo(0), mat); m.frustumCulled = false; bas.add(m);
   const st = { sonra: 1.5 + Math.random() * 3, t: -1, cift: false, k: 0, bak: new THREE.Vector2(), hedef: new THREE.Vector2(), bakT: 0 }, v = new THREE.Vector3(), q = new THREE.Vector3();
   // t, dt; uyku 0..1 closes the lids; goz: where the camera is, or null; kis: a contented squint 0..1
-  return { m, cer, durum: () => [st.t, st.sonra, U.uK.value[0].x, U.uK.value[0].y], guncelle(t, dt, still, uyku, goz, kis = 0) {
+  return { m, cer, kat: (yakin) => { m.geometry = gozGeo(yakin ? 0 : 1); }, durum: () => [st.t, st.sonra, U.uK.value[0].x, U.uK.value[0].y], guncelle(t, dt, still, uyku, goz, kis = 0) {
     if (still) { for (const k of U.uK.value) k.set(D.ac[0], D.ac[1]); return; }
     if (st.t < 0) { st.sonra -= dt; if (st.sonra <= 0) { st.t = 0; } } else { st.t += dt; if (st.t > .46) { st.t = -1; const c = !st.cift && Math.random() < .22; st.cift = c; st.sonra = c ? .1 : 2.4 + Math.random() * 4.6; } }
     const f = st.t < 0 ? 0 : st.t < .14 ? st.t / .14 : st.t < .2 ? 1 : Math.max(0, 1 - (st.t - .2) / .26), kap = Math.max(f * f * (3 - 2 * f), uyku), a = 1 - Math.max(kap, kis * .55), yuk = -.10; 

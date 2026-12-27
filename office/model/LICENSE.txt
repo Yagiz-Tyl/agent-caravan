@@ -1,0 +1,29 @@
+Agent Caravan 3D model license
+Copyright (C) 2026 Yağız Tüylü. All rights reserved, except as stated below.
+
+"The Models" means the 3D shapes and their pictures in this folder: the giants,
+the workers, the paradise islands, the trees, houses, windmill, rocks,
+scaffolding and sheep (every file here except cim.webp, tas.webp, yol.webp, deri.webp and
+detay.webp, which are under the program's own license).
+
+The Models are NOT under the license that covers the program's code.
+
+You may, free of charge:
+
+  1. use the Models by running Agent Caravan, changed or unchanged, for any
+     purpose the program's own license permits;
+  2. pass the Models on, unchanged and together with this file, as part of a
+     copy or a changed version of Agent Caravan;
+  3. share pictures and videos that show Agent Caravan running.
+
+You may not, without written permission from Yağız Tüylü:
+
+  1. take the Models out of Agent Caravan and use them in another program,
+     game, video production, print or product;
+  2. sell or rent the Models, or offer them for download on their own or in a
+     collection of models;
+  3. change the Models and share the result.
+
+The Models come without any warranty. They were generated with Meshy
+(https://www.meshy.ai) from the author's descriptions and then repacked. This
+license applies as far as the author holds rights in them.

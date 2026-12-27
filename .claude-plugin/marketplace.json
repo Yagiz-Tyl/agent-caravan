@@ -1,0 +1,14 @@
+{
+  "name": "agent-caravan",
+  "description": "Agent Caravan, a live 3D world for Claude Code agents.",
+  "owner": {
+    "name": "Yağız Tüylü"
+  },
+  "plugins": [
+    {
+      "name": "agent-caravan",
+      "source": "./",
+      "description": "Watch your Claude Code agents live in a 3D world: every project is a city on the back of a giant animal."
+    }
+  ]
+}

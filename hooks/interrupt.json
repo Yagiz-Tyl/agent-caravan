@@ -1,0 +1,20 @@
+{
+  "description": "Notices when you press Esc. Kept apart because older versions of Claude Code do not know this event.",
+  "hooks": {
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/collect.mjs"
+            ],
+            "timeout": 15,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

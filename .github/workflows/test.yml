@@ -1,0 +1,42 @@
+name: test
+# Only when something the tests cover changes, so new pictures or models don't start a run.
+on:
+  push:
+    branches: [main]
+    paths: &covered ['lib/**', 'scripts/**', 'hooks/**', 'skills/**', 'office/index.html', 'test/**', '.claude-plugin/**', '.github/workflows/**']
+  pull_request:
+    paths: *covered
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [18, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test test/core.test.mjs
+  # One Mac job for both Node versions, on an Intel Mac: GitHub often has no Apple silicon machine free
+  # and then marks the run as failed although nothing was tested. A failing test still fails the run.
+  mac:
+    name: test (macOS, 18 and 22)
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 18
+      - run: node --test test/core.test.mjs
+      - uses: actions/setup-node@v7
+        if: ${{ !cancelled() }}
+        with:
+          node-version: 22
+      - run: node --test test/core.test.mjs
+        if: ${{ !cancelled() }}

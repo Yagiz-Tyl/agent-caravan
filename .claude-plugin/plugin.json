@@ -1,0 +1,12 @@
+{
+  "name": "agent-caravan",
+  "version": "1.3.0",
+  "description": "Watch your Claude Code agents live in a 3D world: every project is a city on the back of a giant animal.",
+  "author": {
+    "name": "Yağız Tüylü"
+  },
+  "homepage": "https://github.com/Yagiz-Tyl/agent-caravan",
+  "repository": "https://github.com/Yagiz-Tyl/agent-caravan",
+  "hooks": "./hooks/interrupt.json",
+  "license": "PolyForm-Noncommercial-1.0.0"
+}

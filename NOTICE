@@ -1,0 +1,44 @@
+Required Notice: Copyright 2026 Yağız Tüylü (https://github.com/Yagiz-Tyl/agent-caravan)
+Required Notice: Agent Caravan was created by Yağız Tüylü.
+
+Agent Caravan is offered under the PolyForm Noncommercial License 1.0.0. The
+full text is in the LICENSE file. In short, and without changing it: you may
+use, change and share this program for any noncommercial purpose, as long as
+everyone who gets a copy from you also gets that license and the two lines
+above. It comes without any warranty.
+
+Commercial use
+
+    Any other use, including use in a company's work, needs a separate
+    agreement with the author. To ask, open an issue at
+    https://github.com/Yagiz-Tyl/agent-caravan/issues
+
+In the interface
+
+    Please also leave the line "Created by Yağız Tüylü" where it is.
+
+Earlier copies
+
+    A copy that was received before version 1.3.0 keeps the terms it came with.
+
+3D models
+
+    The 3D models in office/model/ are separate works that ship next to the
+    program. They have terms of their own. They stay with the author:
+    you may use and pass them on as part of Agent Caravan, but not sell them,
+    or use them elsewhere. The terms are in office/model/LICENSE.txt. They were
+    generated with Meshy (https://www.meshy.ai) from the author's descriptions,
+    then repacked. The program also runs with other models in the same format.
+
+Third-party parts
+
+    three.js (MIT) and the Onest font (SIL Open Font License 1.1) are included.
+    Their notices are in THIRD_PARTY.txt.
+
+Trademarks
+
+    Claude and Claude Code are trademarks of Anthropic. The small visitor who
+    sits in the owner's chair is drawn after the Claude Code mascot, which
+    belongs to Anthropic and is not covered by this license. It lives in one
+    file, src/maskot.js, so it can be replaced. This project is not affiliated
+    with or endorsed by Anthropic.

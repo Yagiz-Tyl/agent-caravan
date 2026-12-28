@@ -61,6 +61,7 @@ Gece = Night
 Dünya hazırlanıyor = Preparing the world
 Devam et = Resume
 kare/sn = fps
+ekran = screen
 Bu tarayıcıda 3D açılamadı. Resim ve açıklamalar aşağıda. = This browser could not open the 3D view.
 Ekranlar çiziliyor = Drawing the screens
 Hayvanlar uyanıyor = Waking the animals

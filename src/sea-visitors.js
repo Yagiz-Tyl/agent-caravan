@@ -6,6 +6,16 @@ import { U as SAAT, IL, YAN } from './daylight.js';
 import { devAc, devKur } from './models.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, ar = (a, b) => a + Math.random() * (b - a);
 
+// The water each giant takes up, tail, fins and swinging legs included: behind, ahead, to each side of where it stands. Visitors pass beside it, never through it
+const GOVDE = { tosbaga: [37, 38, 26], balina: [62, 44, 56], fil: [30, 45, 23], yengec: [23, 28, 31], ejderha: [53, 36, 23], suaygiri: [26, 42, 21] };
+// Which part (0..1) of a straight way from a to b lies in the giant's water, widened by r. Null when it stays clear
+export function kesisim(c, ax, az, bx, bz, r, [arka, on, yan] = GOVDE[c.proje.dev]) {
+  const o = c.root.position, x = ax - o.x, z = az - o.z, X = bx - ax, Z = bz - az; let s0 = 0, s1 = 1;
+  for (const [p, d, lo, hi] of [[x * IL.x + z * IL.z, X * IL.x + Z * IL.z, -arka - r, on + r], [x * YAN.x + z * YAN.z, X * YAN.x + Z * YAN.z, -yan - r, yan + r]]) {
+    if (Math.abs(d) < 1e-6) { if (p < lo || p > hi) return null; continue; } const a = (lo - p) / d, b = (hi - p) / d; s0 = Math.max(s0, Math.min(a, b)); s1 = Math.min(s1, Math.max(a, b)); if (s0 > s1) return null; }
+  return [s0, s1];
+}
+
 // A dolphin, one unit long, nose toward +z: a lofted body and five thin fins
 function yunusGeo() {
   const P = [], K = [], T = [], c = new THREE.Color(), KES = [[.5, .006, .006, -.012], [.485, .017, .013, -.012], [.45, .024, .017, -.012], [.415, .029, .023, -.009], [.385, .046, .046, .004], [.34, .070, .075, .012], [.26, .096, .100, .012], [.15, .113, .118, .008], [.02, .114, .120, .004], [-.11, .096, .106, .004], [-.22, .066, .080, .006], [-.31, .040, .056, .008], [-.39, .021, .036, .010], [-.45, .012, .022, .012], [-.475, .008, .010, .012]], N = 40, M = 22;
@@ -28,7 +38,7 @@ function denizanasiGeo() {
   { const n0 = P.length / 3; for (const [x, z] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x, 0, z); A.push(4, x, z); } T.push(n0, n0 + 2, n0 + 1, n0, n0 + 3, n0 + 2); }
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('tur', new THREE.Float32BufferAttribute(A, 3)); g.setIndex(T); g.computeVertexNormals(); return g;
 }
-export function misafirKur(scene, dip, halka) {
+export function misafirKur(scene, dip, halka, kamera, adalar) {
   const kok = new THREE.Group(); scene.add(kok); const PX = { value: 900 };
   /* spray: a pool of drops thrown by whoever breaks the surface */
   const DN = 900, dp = new Float32Array(DN * 3), dv = new Float32Array(DN * 4), dg = new THREE.BufferGeometry(); dv.fill(-99); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3)); dg.setAttribute('h', new THREE.BufferAttribute(dv, 4)); const db = new Float32Array(DN).fill(1); dg.setAttribute('b', new THREE.BufferAttribute(db, 1)); let dAt = 0;
@@ -58,25 +68,32 @@ export function misafirKur(scene, dip, halka) {
   /* the humpback borrows the giant whale's sculpt, darker and a third of the size */
   let bal = null; const balKur = async () => { if (bal) return bal; await devAc('balina'); const d = devKur('balina'), g = new THREE.Group(); d.m.material = d.m.material.clone(); d.m.material.color.setRGB(.50, .62, .74); d.m.kat(false); d.m.frustumCulled = false; g.add(d.m); g.scale.setScalar(.44); g.visible = false; const k = {}; for (const b of d.kemik) (k[b.ad.replace(/^kuyruk2$/, 'uc')] ??= []).push(b); kok.add(g); return bal = { g, k, goz: d.goz }; };
 
-  const o = { acik: true, bekle: 16, an: null, px: (h) => { PX.value = h * 1.9; } }, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'), p = V(), s = V();
-  // open water, away from every giant. L: [x, z, heading]
-  const bos = (x, z, sehir, r = 34) => sehir.every((c) => Math.hypot(c.root.position.x - x, c.root.position.z - z) > r), yol = (u, w) => [IL.x * u + YAN.x * w, IL.z * u + YAN.z * w];
-  const basla = { async yunus(sehir, ufuk) { yunusKur(); const [x, z, y] = ufuk ? [...yol(50, 58), YON2 - 1.15] : Math.random() < .5 ? [-108, -88, .32] : [112, -70, -.35]; return { tur: 'yunus', x, z, y, t: 0, sur: 17, L: Array.from({ length: YN }, (_, i) => ({ g: i * .55 + ar(0, .3), yan: (i - 2) * 6.5 + ar(-1.5, 1.5), boy: ar(10, 13), son: 0 })) }; },
-    async balina(sehir, ufuk) { const B = await balKur(); const [x, z, y] = ufuk ? [...yol(92, 52), YON2 - 1.35] : [-88, -96, .95]; return { tur: 'balina', B, x, z, y, t: 0, sur: 15 }; },
+  const o = { acik: true, bekle: 16, an: null, kamera, adalar, px: (h) => { PX.value = h * 1.9; } }, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'), p = V(), s = V();
+  const yol = (u, w) => [IL.x * u + YAN.x * w, IL.z * u + YAN.z * w], isin = V();
+  // A straight way through open water, between or beside the giants, that the camera can see. boy: how far it goes, en: room to each side, ucu: body length beyond both ends, hiz: units a second
+  const rota = (sehir, boylar, en, ucu, hiz) => { const K = o.kamera, E = K.position; let iyi = null, top = 0;
+    for (let i = 0, k = 0; i < 1400 && k < 5000; k++) { isin.set(ar(-.8, .8), ar(-.85, .6), .5).unproject(K).sub(E); if (isin.y > -.01) continue; const uz = -E.y / isin.y; isin.multiplyScalar(uz); const d = isin.length(); if (d < 45 || d > 560) continue; i++;
+      const boy = boylar[i % boylar.length], y = Math.random() * 6.283, sn = Math.sin(y), cs = Math.cos(y), x = E.x + isin.x - sn * boy / 2, z = E.z + isin.z - cs * boy / 2, bas = [x - sn * ucu, z - cs * ucu], son = [x + sn * (boy + ucu), z + cs * (boy + ucu)];
+      if (sehir.some((c) => kesisim(c, ...bas, ...son, en))) continue;
+      let puan = 0; for (let k = 0; k <= 8; k++) { const f = k / 8 * boy, px = x + sn * f, pz = z + cs * f, t = f / hiz; if (o.adalar.some((a) => a.m && Math.hypot(IL.x * (a.u - 2.6 * t) + YAN.x * a.w - px, IL.z * (a.u - 2.6 * t) + YAN.z * a.w - pz) < a.R + en + 5)) { puan = 0; break; }
+        p.set(px, 0, pz).project(K); if (p.z > 1 || Math.abs(p.x) > .92 || Math.abs(p.y) > .9) continue; if (sehir.some((c) => { const g = kesisim(c, E.x, E.z, px, pz, 0, [30, 30, 21]); return g && E.y * (1 - g[1]) < 26; })) continue; puan += 1; }
+      if (puan < 3) continue; puan *= Math.min(1, 150 / d) ** 1.6 * ar(.75, 1); if (puan > top) { top = puan; iyi = { x, z, y, boy }; } } return iyi; };
+  const suruk = (f) => [Math.sin(f * 40) * .55 - IL.x * .9, Math.cos(f * 40) * .55 - IL.z * .9]; // how a jellyfish drifts
+  const basla = { async yunus(sehir) { yunusKur(); const r = rota(sehir, [196, 154, 112], 17, 8, 14); return r && { tur: 'yunus', ...r, t: 0, sur: r.boy / 14 + 3, L: Array.from({ length: YN }, (_, i) => ({ g: i * .55 + ar(0, .3), yan: (i - 2) * 6 + ar(-1.5, 1.5), boy: ar(12, 15), son: 0 })) }; },
+    async balina(sehir) { const B = await balKur(), r = rota(sehir, [42], 26, 27, 3.5); return r && { tur: 'balina', B, ...r, t: 0, sur: 15 }; },
     async denizanasi(sehir, ufuk) { jelKur(); const RENK = [[.12, .75, 1], [.25, .95, .85], [.62, .42, 1], [1, .42, .78], [.2, .6, 1]], n0 = []; let ob = null; for (let i = 0, d = 0; i < JN && d < 4000; d++) { // loose groups all over the sea: a middle first, then a few neighbours around it
       if (!ob || ob.n-- < 1) { const u = ar(-190, 250), w = ar(-1, 1); ob = { m: ufuk ? yol(ar(-40, 420), w * 190) : yol(u, w * 210), n: 2 + Math.random() * 7 | 0 }; }
-      const r = Math.sqrt(Math.random()) * 58, h = Math.random() * 6.283, x = ob.m[0] + Math.sin(h) * r, z = ob.m[1] + Math.cos(h) * r, buyuk = i % 9 === 0, b = buyuk ? ar(4.6, 6.6) : ar(1.7, 3.4);
-      if (dip.serit(x, z, b + 6) || !bos(x, z, sehir, 30) || n0.some(([a, c]) => Math.hypot(a - x, c - z) < (buyuk ? 20 : 9))) continue; n0.push([x, z]); jm.set([x, -b * 1.2 - ar(2, 13), z, b], i * 4); jr.set([...RENK[(i / 3 | 0) % 5], Math.random()], i * 4); jn = ++i; } jel.geometry.instanceCount = jn; for (const a of ['yer', 'renk']) jel.geometry.attributes[a].needsUpdate = true; return { tur: 'denizanasi', t: 0, sur: 48 }; } };
-  const YON2 = Math.atan2(IL.x, IL.z);
-  o.cagir = async (tur, sehir, ufuk) => { if (o.kuruluyor) return; o.kuruluyor = 1; try { o.bitir(); o.an = await basla[tur](sehir, ufuk); o.an.ufuk = ufuk; } catch {} o.kuruluyor = 0; };
+      const r = Math.sqrt(Math.random()) * 58, h = Math.random() * 6.283, x = ob.m[0] + Math.sin(h) * r, z = ob.m[1] + Math.cos(h) * r, buyuk = i % 9 === 0, b = buyuk ? ar(4.6, 6.6) : ar(1.7, 3.4), f = Math.random(), [vx, vz] = suruk(f), x1 = x + vx * 48, z1 = z + vz * 48;
+      if (dip.serit(x, z, b + 6) || dip.serit(x1, z1, b + 6) || sehir.some((c) => kesisim(c, x, z, x1, z1, b * 2 + 1)) || n0.some(([a, c]) => Math.hypot(a - x, c - z) < (buyuk ? 20 : 9))) continue; n0.push([x, z]); jm.set([x, -b * 1.2 - ar(2, 13), z, b], i * 4); jr.set([...RENK[(i / 3 | 0) % 5], f], i * 4); jn = ++i; } jel.geometry.instanceCount = jn; for (const a of ['yer', 'renk']) jel.geometry.attributes[a].needsUpdate = true; return { tur: 'denizanasi', t: 0, sur: 48 }; } };
+  o.cagir = async (tur, sehir, ufuk) => { if (o.kuruluyor) return; o.kuruluyor = 1; try { o.bitir(); const a = await basla[tur](sehir, ufuk); if (a) { a.ufuk = ufuk; a.n = sehir.length; o.an = a; } else o.bekle = 12; } catch {} o.kuruluyor = 0; };
   o.bitir = () => { if (yunus) yunus.visible = false; if (jel) jel.visible = false; if (bal) bal.g.visible = false; o.an = null; o.bekle = ar(45, 95); };
   o.yurut = (t, dt, sehir, level, ufuk, sakin) => { const uygun = o.acik && !sakin && level === 0; if (!o.an) { if (uygun && !o.kuruluyor && (o.bekle -= dt) < 0) { o.bekle = 60; o.cagir(SAAT.gece.value > .6 ? (Math.random() < .74 ? 'denizanasi' : 'balina') : Math.random() < .58 ? 'yunus' : 'balina', sehir, ufuk); } return; }
-    const a = o.an; a.t += dt; if (a.t > a.sur || !o.acik || (a.tur !== 'denizanasi' && a.ufuk !== ufuk && level === 0)) return o.bitir();
+    const a = o.an; a.t += dt; if (a.t > a.sur || !o.acik || a.n !== sehir.length || (a.tur !== 'denizanasi' && a.ufuk !== ufuk && level === 0)) return o.bitir();
     if (a.tur === 'yunus') { yunus.visible = true; const hiz = 14, T = 1.7, ara = 2.6, sn = Math.sin(a.y), cs = Math.cos(a.y); a.L.forEach((d, i) => { const k = a.t - d.g, n = Math.floor(k / ara), f = (k - n * ara) / T, yuk = 5.2 + d.boy * .22, y = f >= 0 && f <= 1 && k > 0 ? 4 * f * (1 - f) * yuk - .55 : -4, ile = k * hiz, x = a.x + sn * ile + cs * d.yan, z = a.z + cs * ile - sn * d.yan; const vy = 4 * (1 - 2 * f) * yuk / T; e.set(f >= 0 && f <= 1 ? -Math.atan2(vy, hiz) : 0, a.y, Math.sin(i * 2.1) * .2 * f); m4.compose(p.set(x, y, z), q.setFromEuler(e), s.setScalar(k > 0 && k < a.sur - 3 ? d.boy : .0001)); yunus.setMatrixAt(i, m4); kiv.setX(i, -.6 + Math.cos(f * 3.14) * .25); const hal = k > 0 && k < a.sur - 3 ? n * 2 + (f > .97 ? 2 : f > .06 ? 1 : 0) : d.son; if (hal > d.son) { d.son = hal; sicra(x + sn * (hal % 2 ? 1 : 1.5), z + cs * (hal % 2 ? 1 : 1.5), hal % 2 ? 3.4 : 5, hal % 2 ? 34 : 60, [sn * 2.5, cs * 2.5]); } }); yunus.instanceMatrix.needsUpdate = true; kiv.needsUpdate = true; }
     else if (a.tur === 'balina') { // breathes at the surface, dives, then throws itself out of the water once
       const { g, k, goz } = a.B, sn = Math.sin(a.y), cs = Math.cos(a.y), T = a.t; let ile, y, eg = 0, yat = 0, kan = 0; if (T < 6.4) { ile = T * 3.4; y = -9 + 5.6 * ss(0, 2, T) - 8 * ss(4.4, 6.4, T); eg = -.12 * ss(0, 2, T) + .34 * ss(4, 6, T); if (T > 2.1 && !a.nefes) { a.nefes = 1; const bx = a.x + sn * (ile + 5.4), bz = a.z + cs * (ile + 5.4); for (let i = 0; i < 90; i++) { const j = dAt++ % DN, u = Math.random(); dp[j * 3] = bx; dp[j * 3 + 1] = 2.2; dp[j * 3 + 2] = bz; dv[j * 4] = ar(-1.5, 1.5) * u + sn * 3; dv[j * 4 + 1] = 8 + u * 9; dv[j * 4 + 2] = ar(-1.5, 1.5) * u + cs * 3; dv[j * 4 + 3] = clock.value + Math.random() * .8; db[j] = Math.random() < .4 ? 2.4 : .16; } for (const w of ['position', 'h', 'b']) dg.attributes[w].needsUpdate = true; } }
       else { const f = Math.max(0, T - 7.4) / 3.5; ile = 21.8 + Math.max(0, T - 6.4) * 3.6; y = f > 0 && f < 1.25 ? -15 + 4 * f * (1 - f) * 23.5 : -22; eg = -1.12 + 1.35 * ss(.35, 1.02, f); yat = 1.25 * ss(.22, .85, f); kan = ss(.1, .5, f) * (1 - ss(.85, 1, f)); if (f > .17 && !a.cik) { a.cik = 1; sicra(a.x + sn * (ile + 3), a.z + cs * (ile + 3), 8, 150); } if (f > .86 && !a.dus) { a.dus = 1; for (const w of [-4, 3, 9]) sicra(a.x + sn * (ile + w), a.z + cs * (ile + w), 11, 130); halka(a.x + sn * ile, a.z + cs * ile, 26); } }
       g.visible = y > -21; g.position.set(a.x + sn * ile, y, a.z + cs * ile); e.set(eg, a.y, yat); g.quaternion.setFromEuler(e); k.kuyruk[0].rotation.x = Math.sin(T * 2.2) * .14; k.uc[0].rotation.x = Math.sin(T * 2.2 - .9) * .28; k.ayak?.forEach((b, i) => { b.rotation.z = (i ? 1 : -1) * (.1 + kan * .75 + Math.sin(T * 2 + i) * .06); }); goz.guncelle(T, dt, false, 0, null, 0); }
-    else { jel.visible = true; const guc = ss(0, 5, a.t) * (1 - ss(a.sur - 6, a.sur, a.t)) * ss(.25, .75, SAAT.gece.value); jel.material.uniforms.k.value = guc * .62; if (SAAT.gece.value < .25) a.t = Math.max(a.t, a.sur - 6); for (let i = 0; i < JN; i++) { const f = jr[i * 4 + 3] * 40; jm[i * 4] += (Math.sin(f) * .55 - IL.x * .9) * dt; jm[i * 4 + 2] += (Math.cos(f) * .55 - IL.z * .9) * dt; } jel.geometry.attributes.yer.needsUpdate = true; } };
+    else { jel.visible = true; const guc = ss(0, 5, a.t) * (1 - ss(a.sur - 6, a.sur, a.t)) * ss(.25, .75, SAAT.gece.value); jel.material.uniforms.k.value = guc * .62; if (SAAT.gece.value < .25) a.t = Math.max(a.t, a.sur - 6); for (let i = 0; i < JN; i++) { const [vx, vz] = suruk(jr[i * 4 + 3]); jm[i * 4] += vx * dt; jm[i * 4 + 2] += vz * dt; } jel.geometry.attributes.yer.needsUpdate = true; } };
   return o;
 }

@@ -9,7 +9,7 @@ export const DERI = {
   balina: { kanal: [0, .25, .75], sik: .2, renk: .16, kabar: .008, puruz: .42, kapak: '#0f5f96', ac: [.80, .5], iris: ['#3a1d10', '#8a4f26'], bebek: .42, egim: .16, boy: 1.22, derin: .58 },
   fil: { kanal: [0, .8, .2], sik: .24, renk: .3, kabar: .014, fildisi: 1, puruz: .84, kapak: '#8e8488', ac: [.66, .55], iris: ['#8a4a14', '#e09a3a'], bebek: .32 },
   yengec: { kanal: [.3, 0, .7], sik: .36, renk: .2, kabar: .02, puruz: .4, kapak: '#f0955a', ac: [1.05, .95], iris: ['#20130f', '#6d3a20'], bebek: .46 },
-  suaygiri: { kanal: [0, .7, .3], sik: .27, renk: .24, kabar: .02, puruz: .56, kapak: '#b46a94', ac: [.52, .5], iris: ['#a05a18', '#efb04e'], bebek: .34 },
+  suaygiri: { kanal: [0, .7, .3], sik: .27, renk: .24, kabar: .02, puruz: .56, kapak: '#8f5679', ac: [.52, .5], iris: ['#a05a18', '#efb04e'], bebek: .34 },
   ejderha: { kanal: [.65, 0, .35], sik: .42, renk: .28, kabar: .026, puruz: .55, kapak: '#2ba3a8', ac: [.8, .62], iris: ['#c97a0e', '#ffd75a'], bebek: .3 } };
 const deri = { value: Object.assign(new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1), { needsUpdate: true }) }; export const deriYukle = (t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; deri.value = t; };
 const ORTAK = `uniform float uT;uniform sampler2D detay,deri;uniform vec3 kanal,olcu;uniform float dis;varying vec3 vR,vRn,vW;varying float vInce;

@@ -30,7 +30,7 @@ export function sehirKur(proje, models, mats, ekip, bright) {
 
   const b = new Batch(), odalar = {}, [k1, k2] = proje.kabuk;
   // Workshops first; gardens and free plots fill whatever is left around them
-  const oturan = new Set(proje.odalar.map((o) => o.at.join())), KOMSU = [[0, 1], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1]], ic1 = KOMSU.filter((at) => !oturan.has(at.join())), cevre = [...ic1, ...(dev === 'fil' ? [] : [[1, -2], [0, -2], [2, -2], [-1, -1], [2, -1], [2, 0], [1, 1], [0, 2], [-1, 2], [-2, 1], [-2, 2], [-2, 0]])].filter((at) => !oturan.has(at.join()));
+  const oturan = new Set(proje.odalar.map((o) => o.at.join())), KOMSU = [[0, 1], [1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1]], ic1 = KOMSU.filter((at) => !oturan.has(at.join())), cevre = [...ic1, ...(dev === 'fil' ? [] : [[1, -2], [0, -2], [2, -2], [-1, -1], [2, -1], [2, 0], [1, 1], [0, 2], [-1, 2], [-2, 1], [-2, 2], [-2, 0]])].filter((at) => { if (oturan.has(at.join())) return false; /* nothing in front of the crab's eyes */ const [x, z] = yer(at), s = Math.sin(proje.don), c = Math.cos(proje.don); return dev !== 'yengec' || x * s + z * c < 9.5 || Math.abs(x * c - z * s) > 9.5; });
   const parsel = [...proje.odalar.map((o) => [o.at, 'atolye']), ...cevre.map((at, i) => [at, i % 4 === 1 && dev !== 'fil' ? 'arsa' : 'bahce'])].map(([at, tur]) => { const [x, z] = yer(at); return { x, z, y: KAT[halka(at)], tur }; });
   const arazi = araziKur({ dev, don: proje.don, ek: EK[dev] ?? 0, deck: ex, parsel, b, tohum: TOHUM[dev] ?? 0, renk: k1 }); city.position.y = arazi.y; city.add(arazi.grup); if (arazi.kopukler) root.add(arazi.kopukler);
   // Side k of a tile looks toward 30 + 60k degrees; it needs a wall when the neighbour stands lower

@@ -14,7 +14,6 @@ import { pariltiKur } from './glow.js';
 import { dipKur } from './water.js';
 import { golgeBoyu } from './soft-shadow.js';
 import { cennet } from './paradise.js';
-import { uzakKur } from './far-lands.js';
 import { gun, U as SAAT, L as ISIK, MODLAR } from './daylight.js';
 import { projeUret, TIPLER } from './new-project.js';
 import { devAc, devKeskin, devYakin, ekipYakin, sayac, nefes } from './models.js';
@@ -33,7 +32,7 @@ const ekranHizi = () => { olc = false; vurus.sort((a, b) => a - b); return vurus
 async function basla() {
   document.querySelectorAll('[data-dil]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.dil === DIL); b.onclick = () => dilDegis(b.dataset.dil); }); document.documentElement.lang = DIL; if (DIL === 'tr') { document.querySelectorAll('[data-c]').forEach((e) => { e.textContent = e.dataset.c; }); document.querySelectorAll('[data-cp]').forEach((e) => { e.placeholder = e.dataset.cp; }); }
   // everything the first picture needs starts downloading at once
-  const CANLI = !!document.documentElement.dataset.canli && !q.has('demo'), ilk = CANLI ? [] : projeler, once = [modelleriAc(), araziYukle(), cennet(), uzakKur(), ...ilk.map((p) => devAc(p.dev))]; for (const o of once) o.catch(() => {});
+  const CANLI = !!document.documentElement.dataset.canli && !q.has('demo'), ilk = CANLI ? [] : projeler, once = [modelleriAc(), araziYukle(), cennet(), ...ilk.map((p) => devAc(p.dev))]; for (const o of once) o.catch(() => {});
   let yol = -1; const box = $('dunya'), canvas = $('sahne'), yaz = $('yukle').querySelector('span'), ilerle = (k) => { if (k > yol) $('yukle').style.setProperty('--k', yol = k); $('yukle').querySelector('u').textContent = Math.round(k) + '%'; }, adim = async (t, k) => { ilerle(k); if (yaz.dataset.son !== t) yaz.textContent = cev(yaz.dataset.son = t); await new Promise((r) => setTimeout(r, SHOT ? 0 : 24)); };
   sayac.f = () => ilerle(Math.min(80, 80 * sayac.bit / Math.max(sayac.n, 30))); sayac.f();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
@@ -63,7 +62,7 @@ async function basla() {
   const sehir = []; box.dataset.canli = CANLI ? 1 : ''; await Promise.all(ilk.map((p) => devAc(p.dev))); for (const p of ilk) { await adim(`${p.ad} kuruluyor`, 82 + 8 * sehir.length / ilk.length); const c = sehirKur(p, M, mats, ekip, () => level > 0 || kare % 3 === 0); scene.add(c.root); sehir.push(c); }
   await adim('Karar merkezi yükseliyor', 90); const divan = karargah(M, mats, ekip); scene.add(divan.root); divan.sen = { koltuk: 1, x: 0, y: .75, z: -1.5, lift: 0, pose: 'sit', big: 1, base: divan.root.matrixWorld };
 
-  await adim('Cennet yaklaşıyor', 93); const uzak = { ...await once[2], ...kuslar() }; scene.add(uzak.root, uzak.kus, await once[3]);
+  await adim('Cennet yaklaşıyor', 93); const uzak = { ...await once[2], ...kuslar() }; scene.add(uzak.root, uzak.kus);
 
   /* scenery that drifts past: islands far apart in open water, and lantern boats */
   const m0 = new THREE.Matrix4(), ada = adalar(mats, scene), kaya = [...ada.liste]; { const setler = ada.setler;

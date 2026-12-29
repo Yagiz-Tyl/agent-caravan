@@ -8,15 +8,16 @@ import { modelleriAc, Ekip } from './crew.js';
 import { sehirKur, karargah, yer, W, Z } from './city.js';
 import { projeler, yapiyor } from './sample-team.js';
 import { Hikaye, kimlik } from './sample-story.js';
-import { gokKubbe, cennet, PX, GURULTU as N, KUM, OFF, GOK as SKY, YON, IL as ileri, YAN as yanda } from './horizon.js';
+import { gokKubbe, kuslar, PX, GURULTU as N, KUM, OFF, GOK as SKY, YON, IL as ileri, YAN as yanda } from './horizon.js';
 import { misafirKur } from './sea-visitors.js';
 import { pariltiKur } from './glow.js';
 import { dipKur } from './water.js';
 import { golgeBoyu } from './soft-shadow.js';
+import { cennet } from './paradise.js';
 import { uzakKur } from './far-lands.js';
 import { gun, U as SAAT, L as ISIK, MODLAR } from './daylight.js';
 import { projeUret, TIPLER } from './new-project.js';
-import { devAc, devKeskin, devYakin, ekipYakin, sabitYukle, sayac, nefes } from './models.js';
+import { devAc, devKeskin, devYakin, ekipYakin, sayac, nefes } from './models.js';
 import { araziYukle, boyutArazi, akinti } from './land.js';
 import { gosteriKur } from './giant-tricks.js';
 import { adalar, BOY } from './islands.js';
@@ -32,8 +33,8 @@ const ekranHizi = () => { olc = false; vurus.sort((a, b) => a - b); return vurus
 async function basla() {
   document.querySelectorAll('[data-dil]').forEach((b) => { b.setAttribute('aria-pressed', b.dataset.dil === DIL); b.onclick = () => dilDegis(b.dataset.dil); }); document.documentElement.lang = DIL; if (DIL === 'tr') { document.querySelectorAll('[data-c]').forEach((e) => { e.textContent = e.dataset.c; }); document.querySelectorAll('[data-cp]').forEach((e) => { e.placeholder = e.dataset.cp; }); }
   // everything the first picture needs starts downloading at once
-  const CANLI = !!document.documentElement.dataset.canli && !q.has('demo'), ilk = CANLI ? [] : projeler, once = [modelleriAc(), araziYukle(), sabitYukle('cennet'), sabitYukle('cennet2'), uzakKur(), ...ilk.map((p) => devAc(p.dev))]; for (const o of once) o.catch(() => {});
-  let yol = -1; const box = $('dunya'), canvas = $('sahne'), yaz = $('yukle').querySelector('span'), ilerle = (k) => { if (k > yol) $('yukle').style.setProperty('--k', yol = k); }, adim = async (t, k) => { ilerle(k); if (yaz.dataset.son !== t) yaz.textContent = cev(yaz.dataset.son = t); await new Promise((r) => setTimeout(r, SHOT ? 0 : 24)); };
+  const CANLI = !!document.documentElement.dataset.canli && !q.has('demo'), ilk = CANLI ? [] : projeler, once = [modelleriAc(), araziYukle(), cennet(), uzakKur(), ...ilk.map((p) => devAc(p.dev))]; for (const o of once) o.catch(() => {});
+  let yol = -1; const box = $('dunya'), canvas = $('sahne'), yaz = $('yukle').querySelector('span'), ilerle = (k) => { if (k > yol) $('yukle').style.setProperty('--k', yol = k); $('yukle').querySelector('u').textContent = Math.round(k) + '%'; }, adim = async (t, k) => { ilerle(k); if (yaz.dataset.son !== t) yaz.textContent = cev(yaz.dataset.son = t); await new Promise((r) => setTimeout(r, SHOT ? 0 : 24)); };
   sayac.f = () => ilerle(Math.min(80, 80 * sayac.bit / Math.max(sayac.n, 30))); sayac.f();
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: SHOT });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.08;
@@ -44,15 +45,15 @@ async function basla() {
   scene.add(gokKubbe());
   akinti.value.set(-ileri.x, -ileri.z);
   const RN = 10, rings = Array.from({ length: RN }, () => new THREE.Vector4(0, 0, 99, 0));
-  const sea = new Reflector(new THREE.PlaneGeometry(3400, 3400), { textureWidth: 1024, textureHeight: 640, multisample: 0, shader: { name: 'sea', uniforms: { ...Object.fromEntries(Object.keys(SAAT).map((k) => [k, { value: null }])), kum: { value: null }, color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uT: { value: 0 }, off: { value: new THREE.Vector2() }, rings: { value: rings }, eye: { value: V() } },
+  const sea = new Reflector(new THREE.CircleGeometry(2150, 72), { textureWidth: 1024, textureHeight: 640, multisample: 0, shader: { name: 'sea', uniforms: { ...Object.fromEntries(Object.keys(SAAT).map((k) => [k, { value: null }])), kum: { value: null }, color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, uT: { value: 0 }, off: { value: new THREE.Vector2() }, rings: { value: rings }, eye: { value: V() } },
     vertexShader: 'uniform mat4 textureMatrix;varying vec4 u;varying vec3 w;void main(){u=textureMatrix*vec4(position,1.);w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
     fragmentShader: `uniform sampler2D tDiffuse;uniform float uT;uniform vec2 off;uniform vec4 rings[${RN}];uniform vec3 eye;varying vec4 u;varying vec3 w;${N}${SKY}uniform vec3 dn[2],prl,PD,isik;uniform float gece;
     void main(){vec2 q=(w.xz+off)*.11;float a=n2(q*2.+uT*.35),b=n2(q*2.3-uT*.3+9.),c2=n2(q*6.+uT*.5),d2=n2(q*6.3-uT*.45+4.);float dist=distance(eye,w),far=clamp(60./dist,.12,1.);vec2 n=(vec2(a-b,b-a+.3*(c2-d2))*.9+vec2(c2-.5,d2-.5)*.6)*.03*far;float foam=0.;
     for(int i=0;i<${RN};i++){vec4 r=rings[i];if(r.w<.01||r.z>4.)continue;float d=distance(w.xz,r.xy),k=r.z*r.w*1.1,g=0.;for(int j=0;j<2;j++){float e=d-k+float(j)*r.w*.55;g+=exp(-e*e*26./(r.w*r.w));}g*=1.-r.z/4.;foam+=g*(.6+.6*n2(w.xz*1.4));n+=(w.xz-r.xy)/max(d,.1)*g*.012;}
-    vec3 v=normalize(eye-w);float f=.12+.88*pow(1.-max(v.y,0.),3.2);float F=clamp(f*.9+.05,0.,.8),ber=1.-smoothstep(300.,600.,dist),al=1.-(1.-F)*ber;vec3 re=texture2D(tDiffuse,u.xy/u.w+n).rgb,c=re*F;if(ber<1.)c+=mix(dn[0],dn[1],smoothstep(.3,.8,fb(q*.35)))*(1.-F)*(1.-ber);float ca=abs(n2(q*5.+uT*.28)-n2(q*5.4-uT*.24+3.));float gl=pow(1.-smoothstep(0.,.055,ca),2.)*smoothstep(.45,.75,n2(q*.9+uT*.05))*far*.17;float pl=smoothstep(.62,.90,n2(q*9.+uT*.6))*smoothstep(.55,.85,n2(q*4.-uT*.25));c+=mix(vec3(1.,.88,.72)*(foam*.3+gl)*isik,vec3(.05,.72,.85)*(foam*(.42+1.6*pl)+gl*.35+pl*.05*far),gece);vec3 rr=reflect(-v,normalize(vec3(n.x*9.,1.,n.y*9.)));float sp=pow(max(dot(rr,PD),0.),mix(160.,240.,gece))*smoothstep(.35,.8,n2(q*7.+uT*.9)+.25*c2);c+=prl*sp*1.5;c=mix(c,gok(normalize(vec3(-v.x,.012,-v.z))),smoothstep(300.,1350.,dist)*.9*al);al=max(al,min(1.,max(c.r,max(c.g,c.b))*.9));gl_FragColor=vec4(c/al,al);
+    vec3 v=normalize(eye-w);float f=.12+.88*pow(1.-max(v.y,0.),3.2);float F=clamp(f*.9+.05,0.,.8),ber=1.-smoothstep(300.,600.,dist),al=1.-(1.-F)*ber;vec3 re=texture2D(tDiffuse,u.xy/u.w+n).rgb,c=re*F;if(ber<1.)c+=mix(dn[0],dn[1],smoothstep(.3,.8,fb(q*.35)))*(1.-F)*(1.-ber);float ca=abs(n2(q*5.+uT*.28)-n2(q*5.4-uT*.24+3.));float gl=pow(1.-smoothstep(0.,.055,ca),2.)*smoothstep(.45,.75,n2(q*.9+uT*.05))*far*.17;float pl=smoothstep(.62,.90,n2(q*9.+uT*.6))*smoothstep(.55,.85,n2(q*4.-uT*.25));c+=mix(vec3(1.,.88,.72)*(foam*.3+gl)*isik,vec3(.05,.72,.85)*(foam*(.42+1.6*pl)+gl*.35+pl*.05*far),gece);vec3 rr=reflect(-v,normalize(vec3(n.x*9.,1.,n.y*9.)));float sp=pow(max(dot(rr,PD),0.),mix(160.,240.,gece))*smoothstep(.35,.8,n2(q*7.+uT*.9)+.25*c2);c+=prl*sp*1.5;c=mix(c,gok(normalize(vec3(-v.x,.012,-v.z))),smoothstep(300.,1350.,dist)*(.9+.1*smoothstep(1000.,1700.,dist))*al);al=max(al,min(1.,max(c.r,max(c.g,c.b))*.9));gl_FragColor=vec4(c/al,al);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
-    }` } }); for (const k in SAAT) sea.material.uniforms[k] = SAAT[k]; sea.material.uniforms.kum = KUM; sea.material.uniforms.off = OFF; sea.material.transparent = true; sea.rotation.x = -Math.PI / 2; scene.add(sea); sea.camera.layers.enable(2);
+    }` } }); for (const k in SAAT) sea.material.uniforms[k] = SAAT[k]; sea.material.uniforms.kum = KUM; sea.material.uniforms.off = OFF; sea.material.transparent = true; sea.renderOrder = -.5; sea.rotation.x = -Math.PI / 2; scene.add(sea); sea.camera.layers.enable(2);
   const dip = dipKur(sea.material.uniforms.off); dip.layers.set(1); scene.add(dip, dip.iz);
   const yansit = sea.onBeforeRender; let yk = -9; const suYer = V(), suBak = new THREE.Quaternion(); sea.onBeforeRender = function (r, s2, c) { const n = performance.now(); if (SHOT || suYer.distanceToSquared(c.position) > 1e-4 * Math.max(1, c.position.y) || 1 - Math.abs(suBak.dot(c.quaternion)) > 1e-8 || (n - yk > 26 && !renderer.shadowMap.needsUpdate)) { suYer.copy(c.position); suBak.copy(c.quaternion); yk = n; const t = r.toneMapping; const e = c.projectionMatrix.elements; e[8] *= -1; const yl = SAAT.yildiz.value; SAAT.yildiz.value = yl * .16; SAAT.ayk.value = .4; for (const c2 of sehir) c2.govde.ayna(true); yansit.call(this, r, s2, c); for (const c2 of sehir) c2.govde.ayna(false); SAAT.yildiz.value = yl; SAAT.ayk.value = 1; e[8] *= -1; r.toneMapping = t; /* the mirror camera sees left and right swapped, so its sideways shift must swap too */ } };
 
@@ -62,7 +63,7 @@ async function basla() {
   const sehir = []; box.dataset.canli = CANLI ? 1 : ''; await Promise.all(ilk.map((p) => devAc(p.dev))); for (const p of ilk) { await adim(`${p.ad} kuruluyor`, 82 + 8 * sehir.length / ilk.length); const c = sehirKur(p, M, mats, ekip, () => level > 0 || kare % 3 === 0); scene.add(c.root); sehir.push(c); }
   await adim('Karar merkezi yükseliyor', 90); const divan = karargah(M, mats, ekip); scene.add(divan.root); divan.sen = { koltuk: 1, x: 0, y: .75, z: -1.5, lift: 0, pose: 'sit', big: 1, base: divan.root.matrixWorld };
 
-  await adim('Cennet yaklaşıyor', 93); const uzak = await cennet(); scene.add(uzak.root, uzak.kus, await once[4]);
+  await adim('Cennet yaklaşıyor', 93); const uzak = { ...await once[2], ...kuslar() }; scene.add(uzak.root, uzak.kus, await once[3]);
 
   /* scenery that drifts past: islands far apart in open water, and lantern boats */
   const m0 = new THREE.Matrix4(), ada = adalar(mats, scene), kaya = [...ada.liste]; { const setler = ada.setler;
@@ -167,7 +168,7 @@ async function basla() {
   /* speed governor: starts sharp, steps down when frames run late, and says what it is doing */
   const dpr = Math.min(devicePixelRatio || 1, 2), KAL = [...new Set([dpr < 1.5 ? dpr * 1.5 : dpr, dpr < 1.5 ? dpr * 1.25 : dpr, dpr, Math.min(dpr, 1.75), Math.min(dpr, 1.5), Math.min(dpr, 1.25), 1, .8, .62])].sort((a, b) => b - a).filter((k, i, a) => a.indexOf(k) === i); let kal = KAL.indexOf(dpr), son = 0, top2 = 0, say2 = 0, iyi = 0, kotu = 0, tavan = 0, tutum = 0, ekran = 16.7, hz = 0; const tasarruf = (n) => { parilti.acik = false; for (const c of sehir) c.arazi.seyrek(n); golgeBoyu(renderer, sun, n > 1 ? 1024 : 2048); if (n > 1) sea.getRenderTarget().setSize(512, 320); }; const boyut = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; camera.aspect = w / h; camera.setViewOffset(w, h, pay() / 2, 0, w, h); renderer.setPixelRatio(SHOT ? 1 : KAL[kal]); renderer.setSize(w, h, false); mats.halo.uniforms.px.value = renderer.domElement.height * 1.9; boyutArazi(renderer.domElement.height); PX.value = renderer.domElement.height * 1.9; gosteri.px(renderer.domElement.height); misafir.px(renderer.domElement.height); for (const e of etiket.children) e.w = e.h = 0; };
   let karanlik = 0, golgeT = 0, durdu = false, gorunur = true, saat = 0, seaT = 0, rAt = 0, adimlar = {}, sg = 0; const ayak = V();
-  function iz(t, dt) { for (const r of rings) r.z += dt; for (const c of sehir) { const a = (adimlar[c.proje.id] ??= { h: 0, t: -9 }); if (c.proje.dev === 'balina') { if (t - a.t > 1.9) { a.t = t; ayak.set(Math.sin(t * 3) * 6, 0, 24).applyMatrix4(c.beast.matrixWorld); rings[rAt = (rAt + 1) % RN].set(ayak.x, ayak.z, .3, 13); } } else { const h = Math.floor(t * .62 / Math.PI + .5); if (h !== a.h && c.ruh === 'yuru') { a.h = h; c.parts.ayak.forEach((l, i) => { if (((i === 0 || i === 3) ? 0 : 1) === (h & 1)) { l.getWorldPosition(ayak); rings[rAt = (rAt + 1) % RN].set(ayak.x, ayak.z, .2, 6.5); } }); } } } }
+  function iz(t, dt) { for (const r of rings) r.z += dt; for (const c of sehir) { const a = (adimlar[c.proje.id] ??= { h: 0, t: -9 }); if (c.proje.dev === 'balina') { if (t - a.t > 1.9) { a.t = t; ayak.set(Math.sin(t * 3) * 6, 0, 24).applyMatrix4(c.beast.matrixWorld); rings[rAt = (rAt + 1) % RN].set(ayak.x, ayak.z, .3, 13); } } else { const h = Math.floor(t * .62 / Math.PI + .5); if (h !== a.h) { a.h = h; c.parts.ayak.forEach((l, i) => { if (((i === 0 || i === 3) ? 0 : 1) === (h & 1)) { l.getWorldPosition(ayak); rings[rAt = (rAt + 1) % RN].set(ayak.x, ayak.z, .2, 6.5); } }); } } } }
   const gosteri = gosteriKur(scene, (x, z, r) => rings[rAt = (rAt + 1) % RN].set(x, z, .15, r)); gosteri.acik = !still; const misafir = misafirKur(scene, dip, (x, z, r) => rings[rAt = (rAt + 1) % RN].set(x, z, .15, r), camera, ada.liste), parilti = pariltiKur(renderer); misafir.acik = !still;
   function cizim(t, dt, cam) {
     kare++; clock.value = t; if (SAAT.fener.value > .04 && !karanlik) karanlik = [divan, ...sehir].some((c) => c.yak()) ? 0 : 1; const o = sea.material.uniforms; o.uT.value = t; o.eye.value.copy(camera.position); akis(still ? 0 : dt * 2.6); if (!still) iz(t, dt); if (!still || !hik.saat) hik.update(dt);

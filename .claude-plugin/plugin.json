@@ -1,6 +1,6 @@
 {
   "name": "agent-caravan",
-  "version": "1.5.1",
+  "version": "1.6.0",
   "description": "Watch your Claude Code agents live in a 3D world: every project is a city on the back of a giant animal.",
   "author": {
     "name": "Yağız Tüylü"

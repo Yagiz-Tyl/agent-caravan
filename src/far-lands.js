@@ -11,8 +11,7 @@ const RESIM = [[0, 0, 2048, 384], [0, 384, 2048, 384], [0, 768, 512, 512], [512,
 const YER = [
   // behind the paradise islands, leaving the middle open for the sun
   [0, -36, 1230, 860], [1, 35, 1230, -880], [1, -74, 1250, 620], [0, 76, 1250, -640],
-  [2, -47, 1090, 190], [4, -30, 1130, 240], [3, -17, 1100, 170], [3, 14, 1120, -190], [2, 27, 1140, 250], [4, 41, 1080, -210], [3, 55, 1130, 180], [2, -61, 1140, -200],
-  [5, -39, 980, 52, 150], [5, -22, 1040, -40, 205], [5, 22, 1010, 44, 185], [5, 37, 960, -56, 140], [5, 50, 1020, 38, 200], [9, -5, 1090, 190], [12, 5, 1010, -150], [7, -9, 960, 90],
+  [9, -7, 1120, 170], [7, -13, 980, 80], [12, 6, 1130, -140],
   // to the sides and behind: groups with open water between them
   [9, 70, 900, 280], [8, 79, 1010, -190], [17, 97, 860, 230], [7, 104, 930, 130], [15, 110, 1060, -270], [6, 127, 820, 270], [10, 135, 970, 200], [16, 153, 880, -250], [13, 161, 810, 120], [21, 169, 1040, 210],
   [1, 141, 1240, 900], [0, 192, 1250, -900], [18, 183, 880, 290], [14, 191, 1000, -160], [9, 211, 850, -260], [8, 220, 960, 190], [19, 237, 900, -270], [7, 244, 1050, 170], [12, 250, 830, 230], [1, 258, 1240, -860],
@@ -35,5 +34,5 @@ export async function uzakKur() {
       gl_FragColor=vec4(c,t.a);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
-    }` })); m.frustumCulled = false; m.renderOrder = -6; m.matrixAutoUpdate = false; return m;
+    }` })); m.frustumCulled = false; m.renderOrder = -.4; /* right after the sea: seen from above, there is sea behind them too */ m.matrixAutoUpdate = false; return m;
 }

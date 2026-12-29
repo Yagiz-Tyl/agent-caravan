@@ -29,7 +29,7 @@ It opens in your browser. No agents yet? Press **Watch the sample team**.
 |---|---|
 | ![Two project cities on a tortoise and a whale](media/world.jpg) | **One giant per project.** A yellow label means an agent there is waiting for you. |
 | ![Cats editing a video at their desks](media/workshop.jpg) | **Agents sit by profession.** Foxes research, beavers code, rabbits test. You see who is working, waiting or done. |
-| ![The caravan under the moon, with glowing jellyfish in the sea](media/night.jpg) | **The sky follows your clock.** Sunrise, day, sunset, and a night with lit lanterns. |
+| ![The caravan under the moon, walking toward islands of castles, waterfalls and giant trees](media/night.jpg) | **The sky follows your clock.** Sunrise, day, sunset, and a night with lit lanterns. |
 
 These pictures show the sample team.
 

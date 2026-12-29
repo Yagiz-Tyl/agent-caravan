@@ -2,7 +2,6 @@
 // The place everyone is walking to: sky, sun and the garden islands on the horizon.
 import * as THREE from 'three';
 import { clock } from './kit.js';
-import { sabitAc } from './models.js';
 import { U, YON, IL, YAN } from './daylight.js';
 export { YON, IL, YAN };
 // Smooth noise read from a small random picture: one fetch where a formula would need dozens of steps
@@ -37,20 +36,9 @@ export function gokKubbe() {
   #include <colorspace_fragment>
   }` })); m.renderOrder = 6; return m; // last of the solid things: only the sky that really shows is computed
 }
-// Paradise: terraced garden islands, waterfalls and blossom, always the same distance away
-export async function cennet() {
-  // seen from the giants, local -z faces them and x runs along the horizon; the middle stays open for the sun
-  const root = new THREE.Group(), D = 640, A = [[142, -6, -20, 100, .08, .95], [-96, -6, 70, 62, .22, .72], [-172, -6, 10, 70, -.05, .62], [40, -6, 240, 46, .12, .66], [-30, -6, 300, 78, -.2, .7], [300, -6, 130, 112, .1, .86], [-330, -6, 120, 120, .12, .78], [232, -6, 10, 36, -.2, .52]], B = [[-58, 74, -20, 26, .1], [70, 92, 6, 32, -.25], [-190, 104, 20, 30, .5], [182, 74, 0, 21, -.5], [4, 138, 40, 20, 2.6], [-96, 142, 60, 16, .9], [276, 118, 60, 30, 1.2]];
-  // full sculpts for the eye, light ones (layer 2) for the mirror in the water
-  const m = await Promise.all([sabitAc('cennet', A, .5, 0), sabitAc('cennet2', B, .6, 0), sabitAc('cennet', A, .5, 1), sabitAc('cennet2', B, .6, 1)]); m.forEach((q, i) => { q.layers.set(i < 2 ? 1 : 2); q.computeBoundingSphere(); q.frustumCulled = true; }); // each island is its own object, so the ones outside the picture cost nothing
-  const ada = m.flatMap((q) => Array.from({ length: q.count }, (_, i) => { const o = new THREE.Mesh(q.geometry, q.material); q.getMatrixAt(i, o.matrix); o.matrix.decompose(o.position, o.quaternion, o.scale); o.layers.mask = q.layers.mask; if (i % 3 === 1) o.scale.x *= -1; /* only their gardens face the caravan, never the bare backs; every third is its own mirror image, so no two look the same */ if (q === m[0] || q === m[2]) o.rotation.y += Math.atan2(o.position.x, D + o.position.z) * .8; o.receiveShadow = o.castShadow = false; return o; })); root.add(...ada);
-  root.position.copy(IL).multiplyScalar(D); root.rotation.y = YON;
-  // at night the gardens light up: warm windows and paths sprinkled over their terraces
-  const isikYer = [], _v = new THREE.Vector3(), _m = new THREE.Matrix4(); m.slice(0, 2).forEach((q) => { const P = q.geometry.attributes.position, Q = q.geometry.attributes.normal, n = Q.normalized ? 1 : 1; for (let i = 0; i < q.count; i++) { q.getMatrixAt(i, _m); for (let k = 0, s = 0; k < 900 && s < (q === m[0] ? 90 : 26); k++) { const j = Math.floor(((Math.sin((k + 1) * 12.9898 + i * 78.2) * 43758.5453) % 1 + 1) % 1 * P.count); if (Q.getY(j) * n < .8) continue; _v.fromBufferAttribute(P, j).applyMatrix4(_m); if (_v.y < 2) continue; isikYer.push(_v.x, _v.y + 1.2, _v.z); s++; } } });
-  const ig = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(isikYer, 3)), parilti = new THREE.Points(ig, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { fener: U.fener, uT: clock, px: PX }, vertexShader: 'uniform float px,uT;varying float t;void main(){float f=fract(position.x*7.31+position.y*3.7);t=.65+.35*sin(uT*(.6+f)+f*40.);vec4 m=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*m;gl_PointSize=clamp((3.2+4.*f)*px/-m.z,2.,30.);}', fragmentShader: 'uniform float fener;varying float t;void main(){float d=length(gl_PointCoord-.5)*2.;float a=pow(max(0.,1.-d),3.)*1.1+smoothstep(.22,.08,d);gl_FragColor=vec4(vec3(1.,.66,.28)*a*t*max(0.,fener-.15)*1.2,1.);}' })); parilti.frustumCulled = false; parilti.layers.set(1); parilti.layers.enable(2); root.add(parilti);
-  const isikla = () => { parilti.visible = U.fener.value > .16; for (const q of m) { q.material.emissiveIntensity = U.cennet.value; q.material.emissive.setRGB(...U.isik.value.toArray().map((v) => .35 + .65 * v)); } };
-  // birds between them and us
+// Birds between the caravan and paradise
+export function kuslar() {
   const kg = new THREE.BufferGeometry(); kg.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, -.5, 0, 0, .5, -2.6, 0, -.5, 0, 0, -.5, 0, 0, .5, 2.6, 0, -.5], 3)); const N = 22, kus = new THREE.InstancedMesh(kg, new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uT: clock, isik: U.isik }, vertexShader: 'uniform float uT;void main(){vec3 p=position;float f=float(gl_InstanceID);p.y+=abs(p.x)*(.12+.5*sin(uT*5.+f*1.7));gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(p,1.);}', fragmentShader: 'uniform vec3 isik;void main(){gl_FragColor=vec4(vec3(.20,.09,.10)*isik,1.);\n#include <colorspace_fragment>\n}' }), N); kus.frustumCulled = false; kus.layers.set(1); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), YON), e = new THREE.Vector3();
   const suru = (t) => { for (let i = 0; i < N; i++) { const s = i < 13 ? 0 : 1, k = s ? i - 13 : i, yan = (k % 2 ? 1 : -1) * Math.ceil(k / 2), u = 210 + s * 60 - Math.abs(yan) * 6 + Math.sin(t * .05 + s) * 26; e.copy(IL).multiplyScalar(u).addScaledVector(YAN, yan * 6.4 + (s ? -58 : 46) + Math.sin(t * .07 + s * 2) * 18); e.y = 58 + s * 16 + Math.sin(t * .5 + i) * 1.1; m4.compose(e, q, new THREE.Vector3(1.25, 1.25, 1.25)); kus.setMatrixAt(i, m4); } kus.instanceMatrix.needsUpdate = true; }; suru(0);
-  return { root, kus, suru, isikla };
+  return { kus, suru };
 }

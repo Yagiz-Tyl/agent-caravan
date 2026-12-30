@@ -28,14 +28,14 @@ It opens in your browser. No agents yet? Press **Watch the sample team**.
 | | |
 |---|---|
 | ![Two project cities on a tortoise and a whale](media/world.jpg) | **One giant per project.** A yellow label means an agent there is waiting for you. |
-| ![Cats editing a video at their desks](media/workshop.jpg) | **Agents sit by profession.** Foxes research, beavers code, rabbits test. You see who is working, waiting or done. |
+| ![Cats editing a video at their desks](media/workshop.jpg) | **Agents sit by profession.** Foxes research, beavers code, rabbits test. You see who is working, waiting or done. Click one to give it a name of your own. |
 | ![The caravan under the moon, walking toward islands of castles, waterfalls and giant trees](media/night.jpg) | **The sky follows your clock.** Sunrise, day, sunset, and a night with lit lanterns. |
 
 These pictures show the sample team.
 
 ## Privacy
 
-Everything stays on your computer. The plugin notes the time, the kind of action (such as "reading files"), the agent's type, the model, the tokens used and the name of the project's folder. It never saves prompts, commands, file paths or file contents. See the filter in [`server/events.mjs`](server/events.mjs).
+Everything stays on your computer. The plugin notes the time, the kind of action (such as "reading files"), the agent's type, the model, the tokens used and the name of the project's folder. It never saves prompts, commands, file paths or file contents. Names you give to agents stay in your browser. See the filter in [`server/events.mjs`](server/events.mjs).
 
 The page's address holds a private key, so don't share it.
 

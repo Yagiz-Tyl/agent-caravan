@@ -1,7 +1,7 @@
 // Agent Caravan, © 2026 Yağız Tüylü. PolyForm Noncommercial 1.0.0, see LICENSE and NOTICE.
 // How work and decisions move. Four levels: the lead, the general manager, the council (deputy + checker), the owner.
 import { RENK } from './sample-team.js';
-export const kimlik = (p) => p.koltuk ? 'Sen' : p.canli ? p.ad : p.oda === 'karar' ? p.ad : p.mudur ? `Genel müdür ${p.ad}` : p.sef ? `Şef ${p.ad}` : p.ad;
+export const adi = (p) => p.isim ?? p.ad, kimlik = (p) => p.koltuk ? 'Sen' : p.canli || p.oda === 'karar' ? adi(p) : p.mudur ? `Genel müdür ${adi(p)}` : p.sef ? `Şef ${adi(p)}` : adi(p);
 export class Hikaye {
   constructor(sehirler, divan, ui) {
     this.divan = divan; this.ui = ui; this.burada = false; this.bekleyen = []; this.defter = []; this.kure = []; this.saat = []; this.yeni = []; this.ozet = { karar: 0 }; this.no = 0; this.soru = null;
@@ -11,7 +11,7 @@ export class Hikaye {
   ekle(c, i = 0) { const j = { c, is: c.proje.is, i, t: 0, tur: 0, yol: 1, dur: false, get ad() { return this.is.adlar[this.tur % this.is.adlar.length]; } }; this.isler.push(j); return j; }
   oda(j, k = j.i, cift) { const a = j.is.adim[k]; return j.c.odalar[cift ? a.cift ?? a.oda : a.oda]; }
   sonra(t, f) { this.yeni.push({ t, f }); }
-  yaz(sv, oda, soru, cevap) { this.defter.unshift({ no: ++this.no, soru, cevap, kim: sv === 1 ? `Şef ${oda.sef.ad}, ${oda.ad}` : sv === 2 ? `Genel müdür ${oda.proje.mudur}` : sv === 3 ? 'Vekil ve Denetçi' : 'Sen', renk: sv === 1 ? oda.renk : sv === 2 ? RENK.yonetim : sv === 3 ? '#e0a53a' : '#2b211c' }); this.defter.length = Math.min(this.defter.length, 30); if (!this.burada && sv < 4) this.ozet.karar++; this.ui.defter(); }
+  yaz(sv, oda, soru, cevap) { this.defter.unshift({ no: ++this.no, soru, cevap, kim: sv === 1 ? `Şef ${adi(oda.sef)}, ${oda.ad}` : sv === 2 ? `Genel müdür ${oda.proje.mudur}` : sv === 3 ? 'Vekil ve Denetçi' : 'Sen', renk: sv === 1 ? oda.renk : sv === 2 ? RENK.yonetim : sv === 3 ? '#e0a53a' : '#2b211c' }); this.defter.length = Math.min(this.defter.length, 30); if (!this.burada && sv < 4) this.ozet.karar++; this.ui.defter(); }
   // A question that needs the owner. The rest of the project keeps working while it waits.
   sor(sv, oda, soru, sec, neden) { if (this.bekleyen.some((q) => q.soru === soru)) return; const q = { no: ++this.no, sv, oda, soru, sec, neden }; q.yanit = (k) => { this.bekleyen = this.bekleyen.filter((x) => x !== q); this.yaz(4, oda, soru, k); if (sv === 4 && k !== sec[1]) this.kutla(oda); this.ui.bekleyen(); }; this.bekleyen.push(q); this.ui.bekleyen(); }
   bekler(c) { return this.bekleyen.some((q) => q.oda.proje === c.proje); }

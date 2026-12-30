@@ -12,6 +12,7 @@ import { bolum } from '../server/departments.mjs';
 import { fileURLToPath } from 'node:url';
 import { proof, startServer, version } from '../server/server.mjs';
 import { secret, sweep } from '../server/places.mjs';
+import { defter, temiz, ilkBos } from '../src/names.js';
 
 const SECRET = 'sk-ant-SECRET-123';
 const base = { session_id: 'sess', transcript_path: `/home/${SECRET}/t.jsonl`, cwd: `/home/${SECRET}`, model: 'claude-opus-5-6' };
@@ -210,4 +211,16 @@ test('opening twice uses the same server, and a stranger on the port is left alo
   assert.equal(stop.version, version());
   process.kill(stop.pid);
   other?.closeAllConnections(); other?.close();
+});
+test('a name given to an agent lasts, is plain text and can be taken back', () => {
+  const kutu = {}, depo = { getItem: (k) => kutu[k] ?? null, setItem: (k, v) => { kutu[k] = v; } };
+  assert.equal(defter(depo).ver('proje|Explore|1', '  Pamuk\n Prenses '), 'Pamuk Prenses');
+  assert.equal(defter(depo).al('proje|Explore|1'), 'Pamuk Prenses');
+  assert.equal(defter(depo).al('proje|Explore|2'), null);
+  assert.equal(defter(depo).ver('proje|Explore|1', '   '), null);
+  assert.equal(defter(depo).al('proje|Explore|1'), null);
+  assert.equal(defter({ getItem: () => '[broken', setItem() { throw new Error('full'); } }).ver('a', 'b'), 'b');
+  assert.equal([...temiz('🐢'.repeat(40))].length, 24);
+  assert.equal(defter(depo).al('constructor'), null);
+  assert.deepEqual([ilkBos([]), ilkBos([1, 3]), ilkBos([2])], [1, 2, 1]);
 });

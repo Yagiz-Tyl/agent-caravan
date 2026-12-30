@@ -15,6 +15,11 @@ Vekil = Deputy
 Denetçi = Auditor
 Sen = You
 Dünya = World
+İsim ver = Give a name
+Adını değiştir = Rename
+Kaydet = Save
+Eski adı = Old name
+Yeni adı = New name
 Yönetim = Management
 Arayüz = Interface
 Sunucu = Server
@@ -595,7 +600,7 @@ _bu_kesin_son = _this_one_really
 export const SATIR = { "export function suListesi(liste) {": "export function dueToday(list) {", "  const simdi = Date.now();": "  const now = Date.now();", "  return liste": "  return list", "    .filter((b) => b.gun <= simdi)": "    .filter((p) => p.due <= now)", "    .sort((a, b) => a.gun - b.gun);": "    .sort((a, b) => a.due - b.due);", "export async function sula(id) {": "export async function water(id) {", "  const b = await depo.bul(id);": "  const p = await store.find(id);", "  b.gun = ertele(b.aralik, 1);": "  p.due = snooze(p.every, 1);", "  await depo.yaz(b);": "  await store.save(p);", "  bildir(b.ad + ' sulandı');": "  notify(p.name + ' watered');", "@app.post(\"/hatirlatma\")": "@app.post(\"/reminder\")", "def hatirlatma(istek):": "def reminder(request):", "    b = depo.bul(istek.bitki)": "    p = store.find(request.plant)", "    if b is None:": "    if p is None:", "        raise Yok(\"Bitki yok\")": "        raise Missing(\"No such plant\")", "    saat = istek.saat or \"09:00\"": "    hour = request.hour or \"09:00\"", "    no = kuyruk.ekle(": "    job = queue.add(", "        gorev=\"bildirim\",": "        task=\"notify\",", "        zaman=saat,": "        at=hour,", "        tekrar=b.aralik,": "        repeat=p.every,", "    return {\"is\": no}": "    return {\"job\": job}" };
 export const KALIP = [
   [/^([\d.]+) sn$/, (m) => `${m[1]} s`],
-  [/^Şef (\S+) \+ (\d+) kişi$/, (m) => `Lead ${m[1]} + ${m[2]}`], [/^Genel müdür (\S+) \+ (\d+) kişi$/, (m) => `Manager ${m[1]} + ${m[2]}`],
+  [/^Şef (.+) \+ (\d+) kişi$/, (m) => `Lead ${m[1]} + ${m[2]}`], [/^Genel müdür (.+) \+ (\d+) kişi$/, (m) => `Manager ${m[1]} + ${m[2]}`],
   [/^Şef ([^,]+), (.+)$/, (m, L) => `Lead ${m[1]}, ${L(m[2])}`], [/^Şef (.+)$/, (m) => `Lead ${m[1]}`], [/^Genel müdür (.+)$/, (m) => `Manager ${m[1]}`],
   [/^(\d+) iş seni bekliyor$/, (m) => (m[1] === '1' ? '1 thing is waiting for you' : `${m[1]} things are waiting for you`)],
   [/^Sen yokken (\d+) karar verildi, (\d+) iş sana bırakıldı\.$/, (m) => `Decisions made while you were away: ${m[1]}. Left for you: ${m[2]}.`],
